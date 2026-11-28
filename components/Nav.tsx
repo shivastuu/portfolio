@@ -1,6 +1,7 @@
 import Link from "next/link";
 import ThemeToggle from "./ThemeToggle";
 import CmdButton from "./CmdButton";
+import AskButton from "./AskButton";
 import MobileMenu from "./MobileMenu";
 
 // home: same-page anchors. Elsewhere (case studies) links route back to the home sections;
@@ -37,6 +38,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
         </a>
       </nav>
       <div className="nav__end">
+        <AskButton />
         <CmdButton />
         <a href="#contact" className="badge">
           Available for work <span className="dot" aria-hidden />
