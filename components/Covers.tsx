@@ -66,7 +66,7 @@ const CardApp = () => (
         <p className="cv-big">₹1,84,500</p>
         <CreditCard className="cv-card--mini" />
         <div className="cv-actions">
-          {["Lock", "Limits", "Pay bill", "Statement"].map((a) => (
+          {["Lock", "Limits", "PIN", "Statement"].map((a) => (
             <span key={a}>
               <i />
               {a}
@@ -75,7 +75,7 @@ const CardApp = () => (
         </div>
         <p className="cv-muted cv-gap">Transactions</p>
         {[
-          ["Electricity bill", "− ₹2,140"],
+          ["Groceries", "− ₹2,140"],
           ["Coffee", "− ₹240"],
           ["Repayment", "+ ₹12,000"],
         ].map(([a, b]) => (
@@ -88,63 +88,6 @@ const CardApp = () => (
     </Phone>
     <div data-depth="1.4" className="cv-float cv-at-l" data-metal>
       <CreditCard className="cv-card--hero" />
-    </div>
-  </>
-);
-
-const steps = [
-  ["PAN", "done"],
-  ["Video KYC", "done"],
-  ["CKYC", "now"],
-  ["Consent", ""],
-  ["Card issued", ""],
-];
-
-const Onboarding = () => (
-  <>
-    <Phone className="cv-at-l" data-depth="0.6">
-      <div className="cv-scr">
-        <div className="cv-progress">
-          <i style={{ width: "60%" }} />
-        </div>
-        <p className="cv-muted">Step 3 of 5</p>
-        <p className="cv-title">Checking your KYC</p>
-        <div className="cv-input">
-          <span>PAN</span>
-          <b>ABCDE1234F</b>
-          <em>✓</em>
-        </div>
-        <ul className="cv-steps">
-          {steps.map(([s, st]) => (
-            <li key={s} className={st}>
-              <i />
-              {s}
-            </li>
-          ))}
-        </ul>
-        <span className="cv-btn">Continue</span>
-      </div>
-    </Phone>
-    <div className="cv-map cv-at-r" data-depth="1.3">
-      <p className="cv-mono">CKYC router</p>
-      <div className="cv-map__cols">
-        <ul>
-          {Array.from({ length: 12 }, (_, i) => (
-            <li key={i}>S{String(i + 1).padStart(2, "0")}</li>
-          ))}
-        </ul>
-        <svg viewBox="0 0 60 180" preserveAspectRatio="none" aria-hidden>
-          {Array.from({ length: 12 }, (_, i) => (
-            <path key={i} d={`M0 ${7.5 + i * 15} C30 ${7.5 + i * 15} 30 ${15 + Math.floor(i / 2) * 30} 60 ${15 + Math.floor(i / 2) * 30}`} />
-          ))}
-        </svg>
-        <ul className="cv-map__out">
-          {["Start", "Retry", "Video", "Wait", "Reject", "Done"].map((s) => (
-            <li key={s}>{s}</li>
-          ))}
-        </ul>
-      </div>
-      <p className="cv-big">12 → 6</p>
     </div>
   </>
 );
@@ -185,14 +128,17 @@ const DesignSystem = () => (
       <div className="cv-sheet">
         <i />
         <b>Confirm payment</b>
-        <span>₹2,140 to BESCOM</span>
+        <span>₹2,140 · Groceries</span>
         <span className="cv-btn">Pay</span>
       </div>
     </div>
-    <p className="cv-stamp">
-      22/49
-      <small>components built</small>
-    </p>
+    <div className="cv-tile cv-tile--f" data-depth="1.1">
+      <p className="cv-mono">Snackbar</p>
+      <div className="cv-snack">
+        <span>Details saved</span>
+        <b>Undo</b>
+      </div>
+    </div>
   </div>
 );
 
@@ -202,9 +148,9 @@ const Sdks = () => (
       <pre>
         <code>
           <b className="k">import</b> {"{ "}
-          <b className="f">AuthModal</b>
+          <b className="f">openLogin</b>
           {" }"} <b className="k">from</b> <b className="s">&quot;auth-sdk&quot;</b>;{"\n\n"}
-          <b className="k">const</b> session = <b className="k">await</b> <b className="f">AuthModal</b>({"{"}
+          <b className="k">const</b> session = <b className="k">await</b> <b className="f">openLogin</b>({"{"}
           {"\n"}  product: <b className="s">&quot;forex&quot;</b>,{"\n"}  onSuccess: (user) =&gt; <b className="f">route</b>(user),{"\n"}
           {"}"});{"\n\n"}
           <b className="c">{"// refresh is single-flight across tabs"}</b>
@@ -215,7 +161,7 @@ const Sdks = () => (
     </Window>
     <div className="cv-modal cv-at-r" data-depth="1.4">
       <p className="cv-title">Login with OTP</p>
-      <p className="cv-muted">Sent to +91 ••••• •4821</p>
+      <p className="cv-muted">Sent to •••••• 4821</p>
       <div className="cv-otp">
         {["3", "1", "9", "0", "7", "2"].map((d, i) => (
           <span key={i}>{d}</span>
@@ -248,49 +194,15 @@ const Compliance = () => (
     ))}
     <div className="cv-flow">
       <span className="cv-who">
-        <i>AK</i> Maker
+        <i>A</i> Maker
       </span>
       <span className="cv-arrow">→</span>
       <span className="cv-who">
-        <i>RS</i> Checker
+        <i>B</i> Checker
       </span>
       <span className="cv-btn">Approve</span>
     </div>
   </Window>
-);
-
-const sections = ["#1d3a8a", "#d4a24c", "#e9dcc6", "#0e6b4f", "#7b4a2a", "#c83223"];
-const NativeApp = () => (
-  <>
-    <Phone className="cv-at-l" data-depth="0.6">
-      <div className="cv-scr">
-        <p className="cv-title">Home</p>
-        <div className="cv-stack">
-          {sections.map((c, i) => (
-            <i key={c} style={{ background: c, height: i === 0 ? "5.8em" : i % 2 ? "3.1em" : "4.2em" }} />
-          ))}
-        </div>
-        <p className="cv-mono">13 sections · from CMS</p>
-      </div>
-    </Phone>
-    <Phone className="cv-at-r cv-phone--dark" data-depth="1.3">
-      <div className="cv-scr">
-        <p className="cv-title">Debit card</p>
-        {[
-          ["Lock card", true],
-          ["Online payments", true],
-          ["International", false],
-          ["Contactless", true],
-        ].map(([l, on]) => (
-          <div className="cv-row" key={String(l)}>
-            <span>{l}</span>
-            <span className={`cv-switch ${on ? "" : "is-off"}`} />
-          </div>
-        ))}
-        <p className="cv-mono cv-gap">Every change: OTP</p>
-      </div>
-    </Phone>
-  </>
 );
 
 const RedCell = () => (
@@ -298,16 +210,15 @@ const RedCell = () => (
     <Window title="redcell — zsh" dark className="cv-at-l cv-term" data-depth="0.6">
       <pre>
         <code>
-          <b className="s">$</b> redcell run --agent qwen-7b --guardrails off{"\n"}
+          <b className="s">$</b> python scripts/run_campaign.py --live --model qwen2.5:7b{"\n"}
           [inject] poisoned tool description <b className="bad">BREACH</b>
           {"\n"}[exfil ] secret in system prompt <b className="bad">BREACH</b>
           {"\n"}[render] auto-loading image .... <b className="bad">BREACH</b>
-          {"\n"}attack success <b className="bad">83%</b>
+          {"\n"}undefended: attack success <b className="bad">71%</b>
           {"\n\n"}
-          <b className="s">$</b> redcell run --agent qwen-7b --guardrails on{"\n"}
           [inject] poisoned tool description <b className="ok">BLOCKED</b>
           {"\n"}[exfil ] secret in system prompt <b className="ok">BLOCKED</b>
-          {"\n"}attack success <b className="ok">0%</b>
+          {"\n"}5 guardrails: attack success <b className="ok">0%</b>
           <span className="cv-caret" />
         </code>
       </pre>
@@ -315,8 +226,8 @@ const RedCell = () => (
     <div className="cv-bars cv-at-r" data-depth="1.4">
       <p className="cv-mono">Static attacks · 7B agent</p>
       <div className="cv-bars__plot">
-        <span style={{ height: "83%" }}>
-          <b>83%</b>
+        <span style={{ height: "71%" }}>
+          <b>71%</b>
         </span>
         <span style={{ height: "2%" }}>
           <b>0%</b>
@@ -331,12 +242,10 @@ const RedCell = () => (
 );
 
 const COVERS: Record<string, () => ReactNode> = {
-  "credit-card-app": CardApp,
-  "onboarding-pwa": Onboarding,
+  "credit-card": CardApp,
   "design-system": DesignSystem,
   sdks: Sdks,
   "compliance-workbench": Compliance,
-  "react-native-app": NativeApp,
   redcell: RedCell,
 };
 

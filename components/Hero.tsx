@@ -272,7 +272,7 @@ export default function Hero() {
                   <div className="open__card">
                     <CreditCard className="cv-card--hero" />
                   </div>
-                  <p className="open__tag mono">Fintech · end to end</p>
+                  <p className="open__tag mono">Co-branded credit card</p>
                 </div>
                 <Stats />
               </div>

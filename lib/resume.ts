@@ -1,51 +1,50 @@
-// Text of his resume (Shivastu_Shrivastava_SDE.pdf) for the "Ask about me" AI. The PDF itself isn't published on the site,
+// Text of his resume (Shivastu_Shrivastava_Main.pdf) for the "Ask about me" AI. The PDF itself isn't published on the site,
 // and the phone number is left out on purpose. Update this whenever the PDF changes.
 export const resume = `Shivastu Shrivastava. shivastuu@gmail.com | LinkedIn | GitHub | Portfolio | Bangalore, India
 
 Summary
-Frontend Engineer with 2 years of experience building production React and TypeScript applications at Niyo, a fintech company. Led a credit card onboarding PWA from scratch to production, owned a design system used by 20 internal apps, and built reusable SDKs and enterprise admin consoles.
+Software Engineer with 2 years at Niyo building the money and identity parts of fintech apps: card sign-up, KYC, login SDKs and a shared design system. React and TypeScript on web; Flutter and React Native on mobile.
 
 Experience
 Niyo – Indian Fintech: Cards, Forex and Partner-Bank Products, Bangalore, India
 Software Development Engineer I (SDE-1), Aug 2025 – Present
 Project Trainee, Jan 2025 – Jul 2025
 
-Credit Card Onboarding PWA | React, TypeScript, Vite, Zustand, Workbox, Sentry, Strapi CMS
-- Led the development of the credit card onboarding PWA from an empty repository to production, owning the PAN, Video KYC and CKYC verification flows.
-- Diagnosed and fixed a production outage that stopped key onboarding screens from loading for all users, and resolved a KYC redirect loop that left users stuck.
-- Turned the rejection screen into a secured-card offer, and built CMS-driven settings that let the operations team update content without a redeploy.
-
-Co-Branded Credit Card Module | Flutter, Dart, BLoC, Kotlin, Firebase Remote Config
-- Set up the Flutter plugin and co-built the credit card module end to end on live bank APIs, covering transactions, card controls, activation and statements.
-- Built in-app credit card bill payment with status tracking that prevents duplicate payments, and rebuilt card activation when the bank retired its activation API.
+Co-Branded Credit Card (Web Sign-up + Flutter App) | React, TypeScript, Flutter, Dart, BLoC, Strapi
+- Scaffolded the React onboarding PWA and the Flutter plugin that hosts it; co-built both with a teammate.
+- Turned 12 CKYC statuses into 6 clear UI states with one truth table, ending a screen-bounce loop.
+- Built transactions and statements on live bank APIs; rebuilt card activation around PIN setup.
+- Moved downtime notices and Video KYC hours into a CMS, so ops change them with no app release.
+- Root-caused a production outage: a firewall rule blocked generated JS file names; fixed at build level.
 
 Design System | React, TypeScript, Material UI, Storybook, Vite
-- Owned the company's shared React design system, used by 20 internal apps; built 22 of its 49 reusable components from Figma and reviewed and merged code from other contributors.
-- Made the library tree-shakeable, cutting the Video KYC SDK bundle by 78%, and added Storybook previews in CI.
+- Co-built the company's React design system from its early days and became its main maintainer: wrote 64% of its code and 22 of 49 components, and shipped about 40 releases to 20+ apps and SDKs.
+- Made it tree-shakeable; moving the Video KYC SDK onto it cut that SDK by 77% (2.9 MB to 651 KB).
 
-Authentication, KYC and Platform SDKs | React, TypeScript, Axios, WebCrypto, Vitest
-- Built embeddable OTP login and PAN verification SDKs that any host app can integrate with a single call, with secure session handling across browser tabs.
-- As the top contributor to the company's end-to-end encrypted HTTP client, added per-domain encryption keys and fixed bugs that caused successful API calls to fail.
+Authentication, KYC and Platform SDKs | React, TypeScript, Axios, WebCrypto, Web Locks API, gRPC-Web
+- Built embeddable OTP login and PAN SDKs that mount with one call and run in 3 customer web apps.
+- Shipped login SDK 2.0: HttpOnly cookies, single-flight refresh across tabs (Web Locks), no API changes.
+- Co-maintained the E2E-encrypted HTTP SDK behind 20+ apps; added cookie sessions and 304 caching.
+- Built a telemetry SDK from scratch (Core Web Vitals, encrypted, offline queue, batched over gRPC-Web) and an email-verification page scoring Lighthouse 97 / 100 accessibility on Slow 4G.
 
-Compliance Workbench (Enterprise Admin Consoles) | React, TypeScript, single-spa, Redux-Saga
-- Built data-heavy admin consoles for compliance teams, including a customer 360 view and KYC review screens with maker-checker approvals.
-- Restructured the API layer into domain-based services with consistent authentication and request tracing, and combined separate transaction tables into one unified search.
-
-React Native App | React Native, Expo, TanStack Query, Reanimated
-- Built a server-driven home screen that updates from the CMS without an app release.
+Forex Compliance Console | React, TypeScript, single-spa, Material UI
+- As main frontend developer for 14 months, built risk scoring with maker-checker approval, version history and bulk re-scoring of up to 1,000 customers.
+- Built PEP and KYC review screens with PII masked by default and per-field reveal behind role permissions.
 
 Open Source and Projects
-Storybook (open-source UI component workshop, 90k+ GitHub stars) | React, TypeScript, Vitest
-- Fixed a bug, merged upstream, where Docs story blocks stayed stuck on an error after the code was fixed.
-- Opened a pull request adding alternative component names to sidebar search, with ranking, tests and docs.
-RedCell – Red-Team and Guardrails for LLM Agents | Python, MCP, Claude API, Next.js
-- Built an open-source tool that attacks AI agents via MCP; its guardrails cut attack success from 83% to 0%.
+Storybook (open-source UI component workshop, 90k+ GitHub stars) | React, TypeScript
+- Fixed a Docs bug open since 2023; merged upstream within two days, with a regression story.
+Moksha UI – Design System for React and React Native | TypeScript, React Native, three.js
+- On npm (MIT): 50+ components, one API on web and native, about 700 tests, WCAG AA themes.
+RedCell – Red-Team and Guardrails for LLM Agents | Python, MCP, Claude API
+- Built an open-source harness that ran 5,900+ judged attack runs on 3 LLM agents via real MCP servers.
+- Five guardrails cut attack success from 71% to 0% (135 of 189), blocking no normal questions; an adaptive attacker still got in 10 of 27 times via a system-prompt secret, and removing it took that to 0.
 
 Technical Skills
-Languages: TypeScript, JavaScript (ES6+), HTML5, CSS3, Python, Dart
-Frontend & Mobile: React, Next.js, React Native, Flutter, Redux, Redux-Saga, Zustand, TanStack Query
-Testing & Tools: Jest, Vitest, Storybook, Material UI, Tailwind CSS, Vite, Webpack, Git, CI/CD, Claude Code
-Concepts: Component Design, State Management, Responsive Design, Accessibility, Performance, Code Reviews
+Languages: TypeScript, JavaScript (ES6+), Node.js, HTML5, CSS3, Python, Dart
+Frontend & Mobile: React, Next.js (App Router, SSG), React Native, Flutter, Redux, Zustand, TanStack Query
+UI & Tools: Material UI, Tailwind CSS, Storybook, Vite, Webpack, Jest, Vitest, Sentry, Lighthouse, Git, CI/CD
+Concepts: REST APIs, Web Performance, Core Web Vitals, Accessibility, Design Systems, Micro-Frontends, PWAs
 
 Education
 Thapar Institute of Engineering and Technology, Patiala, Punjab

@@ -191,7 +191,7 @@ function Wallet() {
         ))}
       </div>
       <div className="mk__list">
-        <TransactionRow name="Blue Tokai" amount={420} direction="debit" time="Today, 9:12 am" method="UPI" />
+        <TransactionRow name="Coffee Roasters" amount={420} direction="debit" time="Today, 9:12 am" method="UPI" />
         <TransactionRow name="Salary" amount={182000} direction="credit" time="1 Nov" method="NEFT" />
       </div>
     </>
@@ -202,7 +202,7 @@ function Confirm() {
   return (
     <>
       <div>
-        <p className="mk__muted">Paying Croma Retail</p>
+        <p className="mk__muted">Paying Electronics Store</p>
         <RollingAmount value={12499} size="xl" decimals={0} />
       </div>
       <SegmentedControl

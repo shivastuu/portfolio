@@ -18,3 +18,17 @@
   for = "/_next/static/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Old case-study URLs.
+[[redirects]]
+  from = "/work/credit-card-app"
+  to = "/work/credit-card"
+  status = 301
+[[redirects]]
+  from = "/work/onboarding-pwa"
+  to = "/work/credit-card"
+  status = 301
+[[redirects]]
+  from = "/work/react-native-app"
+  to = "/"
+  status = 302

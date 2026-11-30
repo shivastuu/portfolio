@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP, MOTION, whenNear } from "../lib/gsap";
-import { hero, lighthouse, links } from "../lib/content";
+import { hero, links } from "../lib/content";
 import { useClock } from "../lib/useClock";
 import { copy } from "../lib/theme";
 import Shader from "./Shader";
@@ -102,9 +102,6 @@ export default function Contact() {
       <footer className="footer mono">
         <span suppressHydrationWarning>© {new Date().getFullYear()} Shivastu Shrivastava</span>
         <span>Bangalore {time && `· ${time} IST`}</span>
-        <span title="Lighthouse lab scores for the home page on desktop">
-          Lighthouse {lighthouse.performance} perf · {lighthouse.accessibility} a11y · {lighthouse.bestPractices} practices · {lighthouse.seo} SEO
-        </span>
       </footer>
     </section>
   );

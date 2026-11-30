@@ -38,7 +38,7 @@ export default function Work() {
           root.current!,
           contextSafe!(() => {
             gsap.from(".work__title .line > span", { yPercent: 105, duration: 1.2, ease: "expo.out", stagger: 0.08, scrollTrigger: { trigger: ".work__head", start: "top 75%" } });
-            // One panel per task, so setting up all seven never blocks the page for long (this runs at load on phones).
+            // One panel per task, so setting up all five never blocks the page for long (this runs at load on phones).
             const panels = gsap.utils.toArray<HTMLElement>(".panel");
             panels.forEach((p, i) => timers.push(window.setTimeout(() => setupPanel(p, panels[i + 1]), i * 40)));
           }),

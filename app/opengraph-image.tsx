@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { hero } from "../lib/content";
 
 // Preview card shown when the site link is shared (LinkedIn, WhatsApp, Slack). Rendered once at build.
 // Mirrors the site: paper background, mono meta row, a big name, one black index block.
@@ -34,10 +35,10 @@ export default function OpengraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 26 }}>
-          <span>React · Next.js · Flutter · Fintech</span>
+          <span>React · Flutter · React Native · Fintech</span>
           <span style={{ display: "flex", alignItems: "center", gap: 14, padding: "12px 18px", background: "#0e0e0e", color: "#f2f1ee", fontSize: 22 }}>
             <span style={{ width: 12, height: 12, borderRadius: 6, background: "#19c35a" }} />
-            Available for work
+            {hero.status}
           </span>
         </div>
       </div>

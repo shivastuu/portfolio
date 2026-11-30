@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { Fragment, useRef } from "react";
 import { gsap, useGSAP, MOTION, whenNear } from "../lib/gsap";
 import { about, hero, links, projects } from "../lib/content";
 
@@ -46,9 +46,9 @@ export default function About() {
       </div>
       <p className="about__text">
         {words.map(({ w, em }, i) => (
-          <span key={i} className={em ? "w em" : "w"}>
-            {w}{" "}
-          </span>
+          <Fragment key={i}>
+            <span className={em ? "w em" : "w"}>{w}</span>{" "}
+          </Fragment>
         ))}
       </p>
 
