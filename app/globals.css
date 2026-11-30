@@ -929,3 +929,19 @@ html.motion .ai-btn__star { animation: twinkle 2.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+
+/* Palette A (Champagne graphite): one accent, neutral glass, no red. */
+:root { --red: #c9a15b; }
+::selection { color: #111111; }
+.about { background: radial-gradient(70% 60% at 18% 8%, #3b3428 0%, transparent 62%), linear-gradient(160deg, #1e1c19, #121110); color: #f3ede2; }
+.about__text .w { color: color-mix(in srgb, #f3ede2 calc(var(--p, 1) * 100%), rgb(243 237 226 / 0.26)); }
+.about__card { background: rgb(255 255 255 / 0.06); border-color: rgb(255 255 255 / 0.12); color: #f3ede2; }
+.about__disc a { border-top-color: rgb(255 255 255 / 0.1); }
+.about__btn { color: #111111; }
+.about__btn:hover { background: #d8b675; }
+.ask__form button { color: #111111; }
+.nav__progress { background: linear-gradient(90deg, #8a6a3d, #e9d6b0 50%, #c9a15b); }
+.lock__icon--rc { background: #2c2c2e; }
+.lock__icon--sb { background: #8c6a43; }
+.lock__icon--pwa { background: #3a3428; }

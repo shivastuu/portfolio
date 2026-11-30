@@ -77,8 +77,8 @@ export const projects = [
   {
     slug: "credit-card",
     flow: ["Company app (Flutter)", "Card plugin + JS bridge", "React sign-up and KYC", "Card issued", "Native card screens", "Live bank APIs"], // the case study's "how it fits together" diagram
-    color: "#1d3a8a", // sapphire; panel colour on the home page and case study
-    on: "#ffffff", // text colour on that panel
+    color: "#1f1d1a", // sapphire; panel colour on the home page and case study
+    on: "#f3ede2", // text colour on that panel
     title: "Co-Branded Credit Card",
     kind: "Web and mobile · React, Flutter",
     big: "12 → 6",
@@ -141,7 +141,7 @@ export const projects = [
   {
     slug: "sdks",
     flow: ["Host app", "One function call", "OTP login + cookie session", "Refreshes take turns across tabs", "Encrypted HTTP client", "APIs"],
-    color: "#c9ccd1", // platinum
+    color: "#d6cfc2", // platinum
     on: "#111111",
     title: "Login & Identity SDKs",
     kind: "Platform · SDKs",
@@ -173,7 +173,7 @@ export const projects = [
   {
     slug: "compliance-workbench",
     flow: ["Maker edits rules", "Side-by-side diff", "Change request", "Checker approves", "New version", "Bulk re-score"],
-    color: "#0e6b4f", // emerald
+    color: "#7a5c3a", // emerald
     on: "#ffffff",
     title: "Forex Compliance Workbench",
     kind: "Web · Micro-frontends",
@@ -205,8 +205,8 @@ export const projects = [
   {
     slug: "redcell",
     flow: ["189 attacks from published research", "Real MCP servers", "3 agents under test", "5 guardrails", "5,900+ runs judged in code", "Adaptive attacker"],
-    color: "#c83223", // signal red
-    on: "#ffffff",
+    color: "#2b2b2d", // signal red
+    on: "#f3ede2",
     title: "RedCell",
     kind: "Side project · AI security",
     big: "71% → 0%",
