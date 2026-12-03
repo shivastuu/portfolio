@@ -23,7 +23,7 @@ Co-Branded Credit Card (Web Sign-up + Flutter App) | React, TypeScript, Flutter,
 Design System | React, TypeScript, Material UI, Storybook, Vite
 - Co-built the company's React design system from its early days and became its main maintainer: wrote 64% of its code and 22 of 49 components, and shipped about 40 releases to 20+ apps and SDKs.
 - Made it tree-shakeable; moving the Video KYC SDK onto it cut that SDK by 77% (2.9 MB to 651 KB).
-- Moved 1.9 MB of icon fonts out of the JS into a cacheable stylesheet; upgraded Storybook 8.6 to 10.3.
+- Moved 1.9 MB of icon fonts out of the JavaScript bundle into an opt-in stylesheet that browsers cache.
 
 Authentication, KYC and Platform SDKs | React, TypeScript, Axios, WebCrypto, Web Locks API, gRPC-Web
 - Built embeddable OTP login and PAN SDKs that mount with one call and run in 3 customer web apps.
