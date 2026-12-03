@@ -55,7 +55,7 @@ export default function Work() {
   return (
     <section ref={root} className="work" id="work">
       <div className="work__head">
-        <p className="mono">[03] Selected work</p>
+        <p className="mono"><span className="idx">[ 03 ]</span>Selected work</p>
         <h2 className="work__title">
           <span className="line">
             <span>Selected</span>
@@ -85,9 +85,8 @@ export default function Work() {
                 <div className="panel__text">
                   <p className="mono">{p.kind}</p>
                   <h3 className="panel__title">{p.title}</h3>
-                  <p className="panel__cap">
-                    <b>{p.big}</b> {p.caption}
-                  </p>
+                  <p className="panel__big">{p.big}</p>
+                  <p className="mono panel__cap">{p.caption}</p>
                   <ul className="panel__points">
                     {p.points.map((pt) => (
                       <li key={pt}>{pt}</li>
