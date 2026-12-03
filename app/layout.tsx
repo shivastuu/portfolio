@@ -17,7 +17,7 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono" });
 const display = Sofia_Sans_Extra_Condensed({ subsets: ["latin"], weight: ["700", "800", "900"], variable: "--font-display" });
 
 const description =
-  "Software engineer at Niyo owning fintech features end to end: React and Next.js UIs, payments, KYC onboarding, embeddable SDKs and a design system 20 apps depend on.";
+  "Software engineer at Niyo building the money and identity parts of fintech apps: a co-branded credit card on web and mobile, login and ID-check SDKs, and a design system 20+ apps and SDKs use.";
 
 // The share image comes from app/opengraph-image.tsx; metadataBase makes its URL absolute.
 export const metadata: Metadata = {

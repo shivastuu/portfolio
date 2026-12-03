@@ -9,15 +9,11 @@ import Cover from "../../../components/Covers";
 import Flow from "../../../components/Flow";
 import OtpDemo from "../../../components/demos/OtpDemo";
 import RefreshDemo from "../../../components/demos/RefreshDemo";
-import BillDemo from "../../../components/demos/BillDemo";
-import SduiDemo from "../../../components/demos/SduiDemo";
 
 // Projects with a live, in-browser re-creation of one piece of the work.
 const DEMOS: Record<string, () => ReactNode> = {
-  "credit-card-app": BillDemo,
   "design-system": OtpDemo,
   sdks: RefreshDemo,
-  "react-native-app": SduiDemo,
 };
 
 type Props = { params: Promise<{ slug: string }> };

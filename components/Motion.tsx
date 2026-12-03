@@ -18,7 +18,8 @@ export function Lines({ lines }: { lines: ReactNode[] }) {
 export default function Motion({ children }: { children: ReactNode }) {
   const path = usePathname();
   useEffect(() => {
-    if (!matchMedia(MOTION).matches) return;
+    // Smooth scrolling for mouse and trackpad only: phones scroll natively, and Lenis would keep a loop running.
+    if (!matchMedia(MOTION).matches || !matchMedia("(pointer: fine)").matches) return;
     let lenis: Lenis | undefined;
     const raf = (t: number) => lenis?.raf(t * 1000);
     const start = () => {
@@ -37,6 +38,16 @@ export default function Motion({ children }: { children: ReactNode }) {
       lenis?.destroy();
     };
   }, []);
+
+  // Sections out of view pause their CSS loops (see [data-off] in globals.css).
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-off", !e.isIntersecting)),
+      { rootMargin: "200px 0px" },
+    );
+    document.querySelectorAll("main > *, footer").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, [path]);
 
   useGSAP(() => {
     gsap.matchMedia().add(MOTION, () => {

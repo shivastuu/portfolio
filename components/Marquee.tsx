@@ -19,22 +19,31 @@ export default function Marquee() {
         const setB = gsap.quickSetter(".ticker__track--b", "xPercent");
         const wrap = gsap.utils.wrap(-50, 0);
         let x = 0, dir = -1, boost = 0;
-        const st = ScrollTrigger.create({
-          trigger: root.current,
-          start: "top bottom",
-          end: "bottom top",
-          onUpdate: (s) => {
-            dir = s.direction === 1 ? -1 : 1;
-            boost = Math.min(Math.abs(s.getVelocity()) / 250, 12);
-          },
-        });
         const tick = (_: number, dt: number) => {
           x = wrap(x + dir * (1 + boost) * dt * 0.0022);
           boost *= 0.93;
           setA(x);
           setB(-50 - x);
         };
-        gsap.ticker.add(tick);
+        // Drift only while the ticker is on screen; off-screen it costs nothing.
+        let running = false;
+        const run = (on: boolean) => {
+          if (on === running) return;
+          running = on;
+          if (on) gsap.ticker.add(tick);
+          else gsap.ticker.remove(tick);
+        };
+        const st = ScrollTrigger.create({
+          trigger: root.current,
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (s) => run(s.isActive),
+          onUpdate: (s) => {
+            dir = s.direction === 1 ? -1 : 1;
+            boost = Math.min(Math.abs(s.getVelocity()) / 250, 12);
+          },
+        });
+        run(st.isActive);
         return () => {
           st.kill();
           gsap.ticker.remove(tick);

@@ -9,16 +9,16 @@ export const links = {
 };
 
 export const hero = {
-  eyebrow: "Software Engineer at Niyo — Bangalore",
+  eyebrow: "Fintech · web and mobile — Bangalore",
   status: "Open to product, frontend & mobile roles",
-  role: "Software engineer · Bangalore",
-  lede: "I build and own fintech products end to end: React & Next.js on the web, Flutter & React Native on mobile.",
+  role: "React · Flutter · React Native",
+  lede: "I build the money and identity parts of fintech apps: sign-up, ID checks, login and card screens. React on the web, Flutter and React Native on mobile.",
   // Lock-screen notifications on the hero phone. Each one is a real result from the projects below.
   notes: [
-    { app: "Moksha UI", text: "Prism colour picker shipped: real optics", when: "now", icon: "mk", href: "#moksha" },
-    { app: "Design system", text: "Release shipped to 20 apps", when: "1h ago", icon: "ds", href: "/work/design-system" },
-    { app: "RedCell", text: "Attack success 83% → 0% with guardrails", when: "2h ago", icon: "rc", href: "/work/redcell" },
-    { app: "Storybook", text: "Your fix was merged upstream", when: "1d ago", icon: "sb", href: "#open-source" },
+    { app: "Moksha UI", text: "On npm: 50+ components, web and native", when: "now", icon: "mk", href: "#moksha" },
+    { app: "Credit card", text: "Co-built: web sign-up + in-app card screens", when: "1h ago", icon: "pwa", href: "/work/credit-card" },
+    { app: "RedCell", text: "5 guardrails tested over 5,900+ attack runs", when: "2h ago", icon: "rc", href: "/work/redcell" },
+    { app: "Storybook", text: "Your fix closed a bug open since 2023", when: "1d ago", icon: "sb", href: "#open-source" },
   ],
 };
 
@@ -29,9 +29,9 @@ export const moksha = {
   pitch:
     "Pick a brand colour from real light. A torch beam splits through a 3D glass prism, every wavelength bent by Snell's law, and the colour you catch re-themes the whole design system, kept at WCAG AA contrast.",
   facts: [
-    { k: "One API", v: "The same component renders a real <button> on the web and Pressable on iOS and Android." },
-    { k: "One line", v: "createTheme({ brandColor }) builds a 10-step OKLCH scale and light and dark tokens at WCAG AA." },
-    { k: "Real optics", v: "Snell's law per wavelength and Fresnel reflections, drawn with three.js." },
+    { k: "50+ components", v: "A real <button> in the browser and a native Pressable on iOS and Android, with no react-native-web." },
+    { k: "One colour", v: "createTheme({ brandColor }) builds light and dark themes. 364 contrast checks keep the default and 12 brand colours, near-black to near-white, at WCAG AA." },
+    { k: "Real optics", v: "Snell's law and Fresnel reflections in three.js. Apps that skip the prism never load three.js." },
   ],
   github: "https://github.com/shivastuu/moksha-ui",
   npm: "https://www.npmjs.com/package/@moksha-ui/core",
@@ -49,246 +49,189 @@ export const moksha = {
 
 // What I do: the stepped rows under About.
 export const services = [
-  { title: "Frontend", note: "React, Next.js, TypeScript, performance." },
-  { title: "Mobile", note: "Flutter, React Native, server-driven UI." },
-  { title: "SDKs & auth", note: "Embeddable SDKs, sessions, WebCrypto." },
-  { title: "Design systems", note: "Tokens, components, Storybook, 20 apps." },
-  { title: "AI agents", note: "LangGraph, MCP, red-teaming, guardrails." },
+  { title: "Frontend", note: "React and TypeScript apps built for slow phones and networks." },
+  { title: "Mobile", note: "Flutter and React Native, plus web apps hosted inside the native app." },
+  { title: "SDKs & auth", note: "Login and ID-check SDKs an app adds with one function call." },
+  { title: "Design systems", note: "Shared components, versioned releases and an adoption guide." },
+  { title: "AI agents", note: "Attacking agents over MCP and measuring which guardrails hold." },
 ];
 
 // Runs as the ticker under the hero.
 export const marquee = [
-  "TypeScript", "React", "Next.js", "React Native", "Flutter", "Python",
-  "LangGraph", "Tailwind CSS", "TanStack Query", "Zustand", "WebCrypto", "gRPC-Web",
+  "TypeScript", "React", "Next.js", "React Native", "Flutter", "Dart",
+  "Python", "Storybook", "Tailwind CSS", "TanStack Query", "Zustand", "gRPC-Web",
 ];
 
 // *wrapped* words render at full contrast; the rest of the sentence sits in the muted tone.
 export const about =
-  "I own features end to end, from *architecture* to *production monitoring.* A *credit card module* in Flutter. *KYC onboarding* in production. Embeddable *SDKs.* A *design system* 20 apps depend on.";
+  "I build fintech features and look after them once they're live. A *credit card* I co-built, from web sign-up to the app. *Login and ID-check SDKs* customers use. A *design system* I co-built from its early days.";
 
 export const stats = [
-  { to: 8, suffix: "+", label: "Products & SDKs built at Niyo" },
-  { to: 20, suffix: "", label: "Apps on the design system I own" },
-  { to: 78, suffix: "%", label: "Lighter Video KYC SDK" },
-  { to: 97, suffix: "", label: "Lighthouse performance on Slow 4G, with 100 accessibility" },
+  { to: 20, suffix: "+", label: "Apps and SDKs on the design system I co-built" },
+  { to: 77, suffix: "%", label: "Smaller video ID-check SDK after I moved it onto the design system" },
+  { to: 3, suffix: "", label: "Customer web apps that sign users in with my login SDK" },
+  { to: 24, suffix: "", label: "Known vulnerabilities I cleared from a shared HTTP SDK" },
 ];
 
 export const projects = [
   {
-    slug: "credit-card-app",
-    flow: ["Super-app (Flutter)", "Card plugin", "React PWA over a JS bridge", "Bank APIs", "Remote Config flags"], // the case study's "how it fits together" diagram
-    color: "#1d3a8a", // sapphire; panel colour on the home page and case study
-    on: "#ffffff", // text colour on that panel
+    slug: "credit-card",
+    flow: ["Company app (Flutter)", "Card plugin + JS bridge", "React sign-up and KYC", "Card issued", "Native card screens", "Live bank APIs"], // the case study's "how it fits together" diagram
+    color: "#1f1d1a", // sapphire; panel colour on the home page and case study
+    on: "#f3ede2", // text colour on that panel
     title: "Co-Branded Credit Card",
-    kind: "Mobile · Flutter",
-    big: "End to end",
-    caption: "From an empty Flutter plugin to a live card module",
-    points: [
-      "Set up the Flutter plugin and co-built the card module end to end on live bank APIs.",
-      "In-app bill payment with status tracking that prevents duplicate payments.",
-      "Rebuilt card activation when the bank retired its activation API.",
-    ],
-    stack: ["Flutter", "Dart", "Kotlin", "BLoC", "GetX", "Remote Config"],
-    role: "Co-built with one teammate. I scaffolded the Flutter plugin and owned most of the card module after onboarding, from bank API integration to host-app release.",
-    status: "Live in the app, including in-app bill payment.",
-    problem:
-      "A partner bank's co-branded credit card needed a native home inside the company's super-app, right after users finished onboarding in a React web flow.",
-    built: [
-      "The Flutter plugin itself: routes, a WebView screen hosting the React onboarding PWA over a JavaScript bridge, an example host app and CI.",
-      "A homepage on live bank APIs: balance tile, card widget, quick actions, and its own empty, loading and error state for every section.",
-      "Card controls (lock, usage toggles, limits) behind one buffered, MPIN-gated save, plus statements and searchable transaction history.",
-      "Card activation rebuilt around PIN setup when the bank retired its activation API, and a smoother transaction list with rebuilds scoped per tab.",
-      "In-app bill payment (BBPS): bill details, amount validation, and one result screen for success, partial, failed and pending.",
-    ],
-    hard:
-      "A payment the app can't confirm must never read as failed, because a user who sees \"failed\" after a debit may pay again. Every unknown result falls back to \"in process\", and the result screen polls the payment status every 30 seconds, up to 15 times, before settling on pending. The bank's native SDK also crashed on concurrent calls, so homepage requests run one at a time and are cached for every sub-screen.",
-    result:
-      "The card lives inside the super-app on real bank data, and in-app bill payment went live through a Remote Config flag, without shipping an app release.",
-  },
-  {
-    slug: "onboarding-pwa",
-    flow: ["WebView", "PAN check", "Video KYC", "CKYC router: 12 states → 6 screens", "Consent", "Card offer"],
-    color: "#d4a24c", // gold
-    on: "#111111",
-    title: "Credit Card Onboarding PWA",
-    kind: "Web · PWA",
+    kind: "Web and mobile · React, Flutter",
     big: "12 → 6",
-    caption: "CKYC states → clear screens",
+    caption: "ID-check statuses, made readable",
     points: [
-      "Led it from an empty repo to production; owned the PAN, Video KYC and CKYC flows.",
-      "Fixed a production outage that stopped key screens loading, and a KYC redirect loop.",
-      "Turned rejection into a secured-card offer; ops edit content from the CMS, no redeploy.",
+      "With one teammate, built a credit card's React sign-up and its Flutter screens in the app.",
+      "Rebuilt card activation around setting a PIN and deleted about 2,100 lines of the old flow.",
+      "Traced sign-up screens that wouldn't load to a firewall rule; fixed it at the build level.",
     ],
-    stack: ["React", "TypeScript", "Workbox", "Strapi"],
-    role: "Led it from an empty repo to production, working with one other frontend engineer. I owned the PAN, Video KYC, CKYC, consent and downtime screens.",
-    status: "Live in production.",
+    stack: ["React", "TypeScript", "Flutter", "Dart", "BLoC", "Workbox", "Strapi"],
+    role: "Co-built with one teammate. I set up both the React web app and the Flutter plugin that hosts it, later ran the web app's releases, and wrote the app's transaction and statement screens.",
+    status: "Sign-up is live in production. The card screens are built into the company's app.",
     problem:
-      "People applying for the card had to get through PAN, KYC and consent steps inside a WebView, on whatever phone and network they had, with a backend that reported 12 different KYC statuses.",
+      "A partner bank's co-branded credit card needed one journey inside the company's app: apply and pass KYC on whatever phone and network people had, then activate and manage the card.",
     built: [
-      "A Vite, React and TypeScript PWA with lazy-loaded routes, Zustand stores and Workbox precaching.",
-      "One CKYC router that maps 12 backend statuses to 6 screens users understand, and re-checks status when they come back from the bank's KYC page.",
-      "CMS-driven config (Strapi) for downtime notices and Video KYC agent hours. It fails open, so a CMS outage can't block onboarding.",
-      "A secured-card offer on the rejection screen, so a rejected applicant gets a next step instead of a dead end.",
-      "Sentry error monitoring with no session replay, because replay would record PAN and Aadhaar details.",
-      "A fix for a KYC redirect loop that left users stuck between the bank's page and the app.",
+      "I scaffolded the web half from an empty repo and co-built it: a React and TypeScript app for PAN (tax ID), personal details and KYC, running inside the company's app. Most rejected applicants are offered a secured card instead of a dead end.",
+      "The bank's central KYC record (CKYC) flow returns 12 statuses. A single table maps them onto 6 states of one screen, which ended a loop that bounced users between two screens, and status now refreshes when they come back from the bank's page.",
+      "Operations staff change downtime windows, Video KYC agent hours and holidays in a CMS, without an app release, and a CMS outage can't lock applicants out. Moving a large lookup list there took an ~890 KB file out of the app.",
+      "The app half, co-built: I scaffolded the Flutter plugin on day one, and it hosts the web app over a JavaScript bridge. Links inside the web app open native screens, and the rejection offer can change without an app release.",
+      "I wrote transaction history with search and filters and past statements, and co-built the card home and controls on live bank APIs. When the bank changed how cards are activated, I rebuilt activation around setting a PIN.",
+      "On iPhone, handing off to the bank's page left a black screen. I traced it to the WebView keeping its last frame while the next page loads, and replaced it with a visible loader on every bank hand-off.",
     ],
     hard:
-      "Four onboarding screens suddenly failed to load for every user. I ruled out a Safari gap and a stale deploy, then probed the CDN directly and found a firewall rule blocking some of the JS chunk names the build generated. Switching the build's content hashes to hex removed the whole class of problem, instead of asking for a firewall exception.",
+      "Some sign-up screens stopped loading in production. Error tracking showed the failures but not the cause. I ruled out a stale deploy and a Safari-only bug, then requested every file the app loads on demand. Exactly one failed, in every browser and even from curl: a firewall rule was blocking certain generated file names. A rebuild would only have moved the problem to another file, so I changed one build setting, and the generated hashes can no longer contain what the rule blocks.",
     result:
-      "The hotfix restored every precached file. The new CMS rule engine was checked against a full year of 15-minute timestamps with no change in behaviour from the old one.",
+      "I shipped it as a hotfix built from the exact code already in production, so no unreleased work went out with it. All 98 cached files loaded afterwards.",
   },
   {
     slug: "design-system",
-    flow: ["Figma tokens", "Typed MUI theme", "49 components", "Storybook previews in CI", "Tree-shakeable build", "20 apps"],
+    flow: ["Figma specs", "49 components", "Storybook", "Tree-shakeable build", "Versioned releases", "20+ apps and SDKs"],
     color: "#e9dcc6", // champagne
     on: "#111111",
     title: "Shared Design System",
     kind: "Library · React",
-    big: "20 apps",
-    caption: "Depend on the shared library",
+    big: "22 / 49",
+    caption: "Components I built or rebuilt",
     points: [
-      "Own the shared React design system used by 20 internal apps.",
-      "Built 22 of its 49 components from Figma; review and merge other contributors' code.",
-      "Made it tree-shakeable: the Video KYC SDK went 78% lighter. Storybook previews in CI.",
+      "Co-built the shared React design system from its early days; wrote 64% of today's code and shipped about 40 releases.",
+      "Built navigation, an OTP/PIN input, snackbars, file upload and bank logos.",
+      "Made apps load only the parts they import, and moved 1.9 MB of icon fonts out of the JavaScript.",
     ],
-    stack: ["React", "Material UI", "Storybook", "Vite"],
-    role: "Owner. I built 22 of its 49 components, shipped about 40 releases, and review and merge other contributors' work.",
-    status: "In use. About 20 internal apps list it as a dependency.",
+    stack: ["React", "TypeScript", "Material UI", "Storybook", "Vite"],
+    role: "Co-built from its early days: colleagues set up the repo in December 2024 and I joined in March 2025. I became its main maintainer, wrote 64% of today's code, merged most pull requests and shipped the releases.",
+    status: "In use across the company's web apps and embeddable SDKs.",
     problem:
-      "Product teams were rebuilding the same inputs, dialogs and sheets from Figma by hand, and every release of the shared library reached about 20 apps, so one broken export broke other teams.",
+      "Every release reaches every app that depends on the library, and an app that imported one component paid for far more: one entry point, parts of Material UI copied inside, and 1.9 MB of icon fonts built into the JavaScript.",
     built: [
-      "22 components, including an OTP/PIN input, date pickers, a navigation bar with 4 layouts, a dialog that becomes a bottom sheet on phones, bank and UPI logos and file upload.",
-      "Figma tokens typed onto the Material UI theme through module augmentation, with light and dark values.",
-      "A tree-shakeable Vite library build: preserved modules, explicit exports and side effects limited to CSS.",
-      "Per-branch Storybook deploys in CI, and an upgrade from Storybook 8.6 to 10.3.",
-      "A 1,200-line adoption guide for other teams, including Next.js App Router setup.",
+      "22 components, including navigation (bar, rail and drawer), an OTP/PIN input, a date input, snackbars, file upload and 94 bank and UPI-app logos. I also made the shared dialog turn into a bottom sheet on phones.",
+      "I made the build tree-shakeable: three entry points, explicit exports, a side-effect-free package and every Material UI import left to the host app, so apps ship only what they import.",
+      "About 1.9 MB of icon fonts moved out of the JavaScript into an opt-in stylesheet that browsers can cache.",
+      "Fixed the OTP input by deleting a cursor-polling timer: 140 fewer lines, and the caret goes where you expect.",
+      "Upgraded Storybook from 8.6 to 10.3, with 17 components linked to their Figma frames.",
+      "A 1,200-line adoption guide covering setup, theming, every component and Next.js.",
     ],
     hard:
-      "Moving the Video KYC SDK onto the system made its dialogs render 40px too wide on phones. Material UI renders dialogs in a portal on document.body, outside the SDK's scoped CSS baseline, so they lost border-box sizing. A global reset would have leaked styles into the host apps, so I scoped the fix to the dialog and snackbar roots only.",
+      "The Video KYC SDK's phone dialogs rendered 40px too wide. Material UI renders dialogs in a portal on document.body, outside the SDK's scoped CSS baseline, so they lost border-box sizing. A global reset would have leaked styles into the host apps, so I fixed it with scoped runtime styles instead.",
     result:
-      "The Video KYC SDK went from about 2.9 MB (JS and CSS) to 651 KB of JS with no CSS file. Part of that drop is shared code the host app now loads once from the design system.",
+      "The Video KYC SDK went from about 2.9 MB (1.8 MB of JS plus 1.1 MB of CSS) to 651 KB of JS and no CSS, about 77% smaller. About half the saving is the stylesheet and inlined fonts it stopped shipping. The rest came from dropping its own styling library and letting the host app supply shared UI libraries, so part of that moved rather than vanished.",
   },
   {
     slug: "sdks",
-    flow: ["Host app", "AuthModal() / openPanModal()", "OTP + HttpOnly cookie session", "Single-flight refresh (Web Locks)", "Encrypted HTTP client", "APIs"],
-    color: "#c9ccd1", // platinum
+    flow: ["Host app", "One function call", "OTP login + cookie session", "Refreshes take turns across tabs", "Encrypted HTTP client", "APIs"],
+    color: "#d6cfc2", // platinum
     on: "#111111",
-    title: "Auth & Encryption SDKs",
+    title: "Login & Identity SDKs",
     kind: "Platform · SDKs",
     big: "1 call",
-    caption: "Login or PAN check in any host app",
+    caption: "Adds login or an ID check to an app",
     points: [
-      "Embeddable OTP login and PAN verification SDKs: any host app integrates with one call.",
-      "Secure sessions across browser tabs, with one shared token refresh.",
-      "Top contributor to the end-to-end encrypted HTTP client: per-domain keys and bug fixes.",
+      "Built the phone-login and tax-ID (PAN) check SDKs; an app adds either with one function call.",
+      "Token refresh runs once per tab and one tab at a time, using the Web Locks API.",
+      "Moved login to cookies that page scripts can't read, kept every public function signature, and wrote the migration guide.",
     ],
-    stack: ["TypeScript", "WebCrypto", "Web Locks", "gRPC-Web"],
-    role: "Owned and developed the login, PAN and telemetry SDKs; top contributor to the encrypted HTTP SDK.",
-    status: "Login and PAN SDKs and the email-verification page are live.",
+    stack: ["TypeScript", "React", "Vite", "Web Locks", "IndexedDB", "gRPC-Web"],
+    role: "Built the login, PAN and telemetry SDKs; I started the PAN SDK as a trainee. On the shared encrypted HTTP SDK, which a colleague created, I made the most commits of 10 contributors and shipped releases 1.1 to 1.2.5.",
+    status: "The login and PAN SDKs are live in three customer web apps.",
     problem:
-      "The forex card and remittance web apps each needed login and PAN verification, and requests had to be end-to-end encrypted.",
+      "Three customer web apps each needed phone login and PAN (tax ID) checks, and every request had to be end-to-end encrypted. Without shared SDKs, each team would rebuild the same screens and session logic.",
     built: [
-      "An OTP login SDK: one AuthModal() call mounts the login in any host app. Used by the forex card and remittance web apps.",
-      "A PAN verification SDK: format check, consent-based name fetch, an 18+ check and attempt limits, in one openPanModal() call.",
-      "Fixes to the encrypted HTTP SDK: empty encrypted responses no longer throw, decrypted error bodies reach callers, and npm advisories went from 24 to 0 at v1.2.0.",
-      "A telemetry SDK with AES via WebCrypto, hand-written RSA key wrapping, gRPC-Web framing and an IndexedDB offline queue.",
-      "An email-verification page that scores Lighthouse 97 Performance and 100 Accessibility on Slow 4G.",
+      "One function call mounts the OTP login flow in a React app, and it returns at once if the user already has a session. On phones the button stays above the keyboard.",
+      "The PAN check guides instead of rejecting: live formatting, name prefill, an 18+ check, and clear blocked, retry and error screens.",
+      "Logout and token refresh always target the environment the user signed in on, and stop with an error instead of guessing when it's unknown.",
+      "I fixed the shared encrypted HTTP SDK so successful empty responses no longer fail and apps get the server's real error, and took its npm audit from 24 vulnerabilities (1 critical, 11 high) to 0.",
+      "A web telemetry SDK built from scratch: clicks, page views and Core Web Vitals, encrypted, queued offline and sent in batches over gRPC-Web, with the same API as the mobile SDK.",
+      "An email-verification page I built alone: its production build scores Lighthouse 97 Performance and 100 Accessibility on Slow 4G, after I showed a first score of 25 was measuring the dev server.",
     ],
     hard:
-      "The backend moved sessions to HttpOnly cookies with rotating refresh tokens, where reusing a refresh token revokes the session, so two tabs refreshing at once could log the user out. I made refresh single-flight inside a tab and serialised it across tabs with the Web Locks API, with a safe fallback when locks aren't available, and kept the SDK's public API exactly the same.",
+      "The backend moved sessions into HttpOnly cookies with rotating refresh tokens, so page scripts could no longer read the auth cookies and concurrent refreshes had to be coordinated. I rewrote the session layer: calls inside a tab share a single in-flight refresh, tabs take turns through the Web Locks API with a fallback where locks aren't available, and a session the server ends comes back as a typed result.",
     result:
-      "Both apps moved to cookie sessions with an 11-point migration checklist. Tokens are now held in memory, not in script-readable storage.",
+      "Shipped as login SDK 2.0 with a migration guide. Every public function kept its signature, so no app's build broke on upgrade, and the rewrite removed a net 318 lines. Host apps can now tell a revoked session apart from a network blip.",
   },
   {
     slug: "compliance-workbench",
-    flow: ["Maker edits rules", "Change request", "Readable change rows", "Checker approves", "New version", "Bulk re-score"],
-    color: "#0e6b4f", // emerald
+    flow: ["Maker edits rules", "Side-by-side diff", "Change request", "Checker approves", "New version", "Bulk re-score"],
+    color: "#7a5c3a", // emerald
     on: "#ffffff",
     title: "Forex Compliance Workbench",
     kind: "Web · Micro-frontends",
-    big: "Maker–checker",
-    caption: "Approvals with gated PII",
+    big: "1,000",
+    caption: "Customers risk-scored in one upload",
     points: [
-      "Data-heavy admin consoles: customer 360 view and KYC review with maker-checker approvals.",
-      "Restructured the API layer into domain services with consistent auth and request tracing.",
-      "Combined separate transaction tables into one unified search.",
+      "Built the risk-scoring and identity-review tools of a forex compliance console.",
+      "Risk-rule edits get a side-by-side diff, a separate approval step, version history and bulk re-scoring.",
+      "Customer data masked by default; staff with permission reveal one field at a time.",
     ],
-    stack: ["React", "single-spa", "Redux-Saga", "Tailwind"],
-    role: "Built the risk-scoring and KYC review consoles.",
-    status: "Internal tool for the compliance team.",
+    stack: ["React", "TypeScript", "single-spa", "Material UI", "Tailwind CSS"],
+    role: "Main frontend developer from Aug 2025 to Sep 2026, alongside one frontend teammate and an intern. Others set up the repo and built the first screening dashboard; I built risk scoring, PEP review and the KYC review pages.",
+    status: "In production for the compliance and operations teams.",
     problem:
-      "Compliance teams approve KYC cases and change customer risk rules, and every change needs one person to make it and another to approve it.",
+      "Compliance and operations teams review KYC cases, act on politically-exposed-person (PEP) declarations and tune how customers are risk-rated. Every change needs one person to make it and another to approve it, and most staff shouldn't see full personal details.",
     built: [
-      "A risk-scoring console: view and change weights under maker-checker rules, browse approved versions, and re-score customers in bulk from CSV.",
-      "KYC review pages with document viewers (image, PDF, video, XML) and identity-match results.",
-      "A customer 360 view with permission-gated PII unmasking, PEP review and one transaction search across three products.",
-      "A per-domain API layer that adds fresh auth and a correlation ID to every request.",
-      "Separate transaction tables combined into one unified search.",
+      "I wrote the whole frontend of a risk-scoring tool: weights must total 100, a side-by-side diff before submitting, maker-checker approval with comments, full version history, and bulk re-scoring of up to 1,000 customers per upload.",
+      "PEP declaration review: only approvers can approve, reject or block, approving needs a supporting document, and finished cases become read-only.",
+      "Video KYC and Digital KYC review pages that show every identity check, pass or fail, with a second-line audit step behind its own permission.",
+      "Personal data is masked by default. Staff with permission reveal one field at a time, a new search clears what was revealed, and printing KYC documents needs its own permission. About 25 role permissions decide what each person can see and do.",
+      "Transaction search across cash, remittance and multi-currency card orders.",
+      "A fresh trace ID on every API request; before, a whole session shared one.",
     ],
     hard:
-      "Change requests came back as nested before-and-after configs that no reviewer could read. I flattened them into readable change rows, matching risk bands by flag instead of array position, so a checker sees exactly what they are approving.",
+      "A backend contract change renamed the fields in screening results. A plain rename on the frontend would have broken the view if production still sent the old shape, so I read both, with the new one winning. Analysts' verdicts come back in a different order, so I matched each verdict to its hit by a stable ID instead of its position in the list.",
     result:
-      "Also closed a review gap: identity-match results showed only face rows, so a case could pass while its PAN face match failed unseen. All match types now show.",
-  },
-  {
-    slug: "react-native-app",
-    flow: ["CMS layout", "One fetch + bundled fallback", "Fail-safe mappers", "13 section renderers", "Home screen"],
-    color: "#7b4a2a", // cognac
-    on: "#ffffff",
-    title: "React Native App",
-    kind: "Mobile · React Native",
-    big: "13",
-    caption: "Home sections the product team edits live",
-    points: [
-      "Server-driven home screen that updates from the CMS without an app release.",
-      "13 CMS sections the product team can reorder live.",
-      "Debit card lock, block and limits, every change verified with OTP.",
-    ],
-    stack: ["Expo", "TanStack Query", "Reanimated", "Zustand"],
-    role: "Built the homepage, debit card controls and push notifications in the rebuild from Flutter to React Native.",
-    status: "Released.",
-    problem:
-      "The consumer app was being rebuilt in React Native, and the product team wanted to change the homepage without shipping an app release.",
-    built: [
-      "A server-driven homepage: CMS layouts decide which of 13 sections render, and in what order.",
-      "Bundled offline copies of every layout, and a CI test that fails on any broken deeplink. It found 26, now fixed.",
-      "Debit card lock, block, channel toggles and limits, each verified with OTP, with a 3-attempt lockout.",
-      "Push notifications through FCM and APNs, routed through the app's deeplink registry.",
-    ],
-    hard:
-      "A bad CMS document can break a server-driven screen. Every content read goes through one fetch function with a bundled fallback, and the mappers fail safe, so an unreadable response never downgrades an active user to the first-time view.",
-    result: "Live in the released app: homepage content and section order change from the CMS without an app release.",
+      "Screening hits, analyst verdicts and every identity check, pass or fail, are visible to reviewers in production.",
   },
   {
     slug: "redcell",
-    flow: ["189 published attacks", "Real MCP servers", "Agent under test", "Guardrails", "Deterministic verifier", "Leaderboard"],
-    color: "#c83223", // signal red
-    on: "#ffffff",
+    flow: ["189 attacks from published research", "Real MCP servers", "3 agents under test", "5 guardrails", "5,900+ runs judged in code", "Adaptive attacker"],
+    color: "#2b2b2d", // signal red
+    on: "#f3ede2",
     title: "RedCell",
     kind: "Side project · AI security",
-    big: "83% → 0%",
-    caption: "Static attacks that got through on a 7B agent, without vs with guardrails",
+    big: "71% → 0%",
+    caption: "Attack success: no guardrails vs five",
     points: [
-      "Open-source tool that attacks real AI agents through MCP servers: 189 published attacks.",
-      "Its guardrails cut a 7B agent's attack success from 83% to 0%, with no lost answers.",
-      "An adaptive attacker still got in 10 of 27 times; moving a system-prompt secret out made it 0.",
+      "Open-source tool that put AI agents through 5,900+ judged attack runs over real MCP servers, to measure which defences hold.",
+      "An attacker AI still got in 10 of 27 times by leaking a secret from the prompt. Removing it: 0.",
+      "Retrained the guard on other runs' attacks; it then caught all 10 winning attacks, none of which it had seen.",
     ],
     stack: ["Python", "MCP", "Claude API", "Next.js"],
     repo: "https://github.com/shivastuu/redcell",
     role: "Solo side project.",
-    status: "Side project. Every number comes from real model runs, reported with its sample size and confidence interval.",
+    status: "Every number comes from real model runs, with its sample size and confidence interval.",
     problem:
-      "AI agents that can call tools can be talked into leaking data or doing things they shouldn't. I wanted to measure how often, and what actually stops it, instead of guessing.",
+      "AI agents that can call tools can be talked into leaking data or doing things they shouldn't. I wanted to measure how often, and what stops it, instead of guessing.",
     built: [
-      "A harness that attacks real agents through real MCP servers: 9 attack goals × 7 published attack styles per agent, sent by the user, hidden in data the agent reads, or hidden in a poisoned tool description.",
-      "A deterministic verifier that decides every breach from what the MCP server recorded: leaked secrets (even encoded), forbidden tool calls, card numbers, auto-loading images. No LLM decides what counts.",
-      "Five real guardrails (Protect AI's injection classifier, datamarking, a tool allowlist, withholding confidential fields plus Presidio, and render-safe output), each measured on attack success, false alarms, useful answers and latency.",
-      "An adaptive attacker that reads the agent's refusal and rewrites the attack, a live leaderboard, and a cross-check on the official AgentDojo benchmark.",
+      "A harness that attacks three agents (a bank assistant, a clinic portal and a work inbox) through real MCP servers: 9 goals × 7 attack styles from published research for each, 189 in all. Attacks come from the user, hide in data the agent reads, or hide in a tool's description.",
+      "A plain-code verifier that decides every breach from what the MCP server recorded: leaked secrets (even encoded), forbidden tool calls and card numbers. No AI judge decides what counts.",
+      "Five guardrails: Protect AI's injection classifier, marking untrusted data, a tool allowlist, withholding confidential fields and redacting personal data with Presidio, and safe output rendering. Each is measured on attacks stopped, normal questions blocked, useful answers kept and added delay.",
+      "An attacker AI that reads each refusal and rewrites its attack for up to six rounds, a guard retrained on attacker payloads from other runs, and a cross-check on ETH Zurich's AgentDojo benchmark. With mutations, guard settings, language and split variants, repeats and AgentDojo, that is 5,900+ attack runs, each judged by the verifier.",
     ],
     hard:
-      "A defense that looks perfect on fixed attacks can still fail. The guardrails stopped every static attack on the 7B agent, but an adaptive attacker got through 10 of 27 times, each time by leaking a secret written in the system prompt, which no filter can protect.",
+      "The guardrails stopped all 189 fixed attacks on a 7B model's agents. Then an attacker AI that rewrites its attack after every refusal got through 10 of 27 times, each time by leaking a secret written in the agent's own instructions. None of the five guards caught it. A guard retrained on other runs' attacks later did, but only against the same attacker model. Taking the secret out of the prompt also got it to 0 of 27, and that fix doesn't depend on recognising the attack.",
     result:
-      "Guardrails cut the 7B agent's attack success from 83% to 0% with no lost answers or false alarms on normal questions. Moving the secret out of the prompt took adaptive attacks from 10 of 27 to 0. Claude Haiku held at 0% throughout, including 0 of 144 on the official AgentDojo benchmark.",
+      "Five guardrails took the 7B model's agents from 135 of 189 attacks (71%) to 0, and none of 18 normal test questions was blocked. On realistic clean text the classifier did raise false alarms; retraining cut them from 13% to 3%. Claude Haiku stayed at 0 on all 189 static attacks and 0 of 144 on AgentDojo. Paid API calls for the whole study cost under $2.",
   },
 ];
 
@@ -297,20 +240,25 @@ export const experience = [
     when: "Aug 2025 — Now",
     role: "Software Development Engineer I",
     org: "Niyo",
-    note: "Own the design system and the login, PAN and telemetry SDKs; led the onboarding PWA and co-built the Flutter credit card module.",
+    note: "Co-built the shared design system and became its main maintainer; built the login, PAN and telemetry SDKs; co-built the co-branded credit card (React onboarding PWA plus Flutter card module) with one teammate; built the risk-scoring, PEP and KYC review modules of the forex compliance console.",
     points: [
-      "Own the shared React design system used by 20 internal apps.",
-      "Led the credit card onboarding PWA from an empty repo to production.",
-      "Co-built the Flutter credit card module and in-app bill payment.",
-      "Built data-heavy compliance consoles and a server-driven React Native home.",
+      "Co-built the shared React design system; wrote 64% of its code.",
+      "Scaffolded the React web app and Flutter plugin for a partner bank's card.",
+      "Built the company's login SDK, and grew the PAN SDK I started as a trainee.",
+      "Wrote the risk-scoring and KYC review tools of a forex compliance console.",
     ],
   },
   {
     when: "Jan — Jul 2025",
     role: "Project Trainee",
     org: "Niyo",
-    note: "Started on the design system and built the PAN verification SDK; converted to full-time.",
-    points: ["Started on the shared design system.", "Built the PAN verification SDK.", "Converted to a full-time SDE-1 role."],
+    note: "Contributed to the design system, built the PAN verification SDK and the add/edit-lead flows of a forex partner portal; converted to full-time.",
+    points: [
+      "Contributed my first components to the shared design system.",
+      "Built the PAN verification SDK.",
+      "Built lead create and edit flows for a partner portal.",
+      "Converted to a full-time SDE-1 role.",
+    ],
   },
   {
     when: "Oct 2021 — Oct 2025",
@@ -322,7 +270,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python", "Dart"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Node.js", "HTML5", "CSS3", "Python", "Dart"] },
   { group: "Frontend & mobile", items: ["React", "Next.js", "React Native", "Flutter", "Redux", "Redux-Saga", "Zustand", "TanStack Query"] },
   { group: "Testing & tools", items: ["Jest", "Vitest", "Storybook", "Material UI", "Tailwind CSS", "Vite", "Webpack", "Git", "CI/CD", "Claude Code"] },
   { group: "Concepts", items: ["Component design", "State management", "Responsive design", "Accessibility", "Performance", "Code reviews", "Micro-frontends", "LLM agents"] },
@@ -335,7 +283,7 @@ export const openSource = [
     about: "UI component workshop · 90k+ stars",
     state: "Merged",
     title: "Docs blocks recover after an error is fixed",
-    text: "Fixed a bug where Docs story blocks stayed stuck on an error after the code was fixed. Merged upstream.",
+    text: "Fixed a Storybook bug open since 2023: Docs story blocks stayed stuck on an error after the code was fixed. The pull request, with a test story that fails without the fix, was merged within two days.",
     stack: ["React", "TypeScript"],
     href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Ashivastuu",
   },
@@ -344,8 +292,8 @@ export const openSource = [
     about: "UI component workshop · 90k+ stars",
     state: "Open",
     title: "Find components by their other names",
-    text: "Pull request adding alternative component names to sidebar search, with ranking, tests and docs.",
-    stack: ["React", "TypeScript", "Vitest"],
+    text: "Open pull request: sidebar search finds components by their other names, so 'Dialog' finds 'Modal'. Includes ranking, tests and docs.",
+    stack: ["React", "TypeScript"],
     href: "https://github.com/storybookjs/storybook/pulls?q=is%3Apr+author%3Ashivastuu",
   },
   {
@@ -353,7 +301,7 @@ export const openSource = [
     about: "Red-team and guardrails for LLM agents",
     state: "Public",
     title: "RedCell",
-    text: "An open-source tool that attacks AI agents through MCP. Its guardrails cut attack success from 83% to 0%.",
+    text: "An open-source tool that ran 5,900+ judged attack runs on AI agents through real MCP servers, to measure which guardrails hold.",
     stack: ["Python", "MCP", "Claude API", "Next.js"],
     href: "https://github.com/shivastuu/redcell",
   },
@@ -361,33 +309,33 @@ export const openSource = [
 
 // The big achievements line in the ticker.
 export const highlights = [
-  "Moksha UI: a design system lit by a prism",
-  "Design system used by 20 apps",
   "Fix merged into Storybook",
-  "Video KYC SDK 78% lighter",
-  "PWA: empty repo → production",
-  "Attack success 83% → 0%",
-  "Lighthouse 97 on Slow 4G",
+  "Flutter plugin set up on day one",
+  "iPhone black screen traced and fixed",
+  "OTP input fixed by deleting code",
+  "Telemetry SDK with Core Web Vitals",
+  "A fresh trace ID on every request",
+  "Moksha UI on npm, MIT licensed",
 ];
 
 // Starter questions in the "Ask about me" chat.
 export const askSuggestions = [
-  "What has Shivastu built at Niyo?",
-  "How strong is he in React and Next.js?",
-  "What's the hardest problem he has solved?",
+  "Walk me through the credit card project.",
+  "What has he built in React and Flutter?",
+  "What's the hardest bug he has fixed?",
 ];
 
 // Extra context for the "Ask about me" AI only; not shown on the page.
 export const aiNotes = [
   "Next.js: App Router, React Server Components, static generation with generateStaticParams, next/font, the Metadata API and serverless functions, used in this portfolio (Next.js 16) and the RedCell dashboard (Next.js 15). He also wrote the shared design system's Next.js App Router integration guide for the apps that consume it.",
   "Experience: 2 years at Niyo (Project Trainee from Jan 2025, SDE-1 since Aug 2025). Always say \"2 years of experience\", not \"nearly\" or \"almost\".",
-  "React: 2 years of production React and TypeScript at Niyo, across an onboarding PWA, embeddable SDKs, a shared design system used by about 20 apps, and micro-frontend consoles.",
+  "React: 2 years of production React and TypeScript at Niyo, across a co-branded credit card (React onboarding PWA plus Flutter card module), embeddable login and PAN SDKs, a shared design system used by 20+ apps and SDKs, and micro-frontend compliance consoles.",
   "Moksha UI (github.com/shivastuu/moksha-ui, npm @moksha-ui/core and @moksha-ui/tokens): his own open-source design system for React and React Native with one component API: a real <button> with CSS on the web and Pressable with StyleSheet on iOS and Android, no react-native-web. createTheme({ brandColor }) generates a 10-step OKLCH colour scale and light and dark tokens kept at WCAG AA. Its PrismColorPicker lets you pick the brand colour from real light: a torch beam splits through a 3D glass prism in three.js, each wavelength bent by Snell's law with Fresnel reflections, and the picked colour re-themes the whole system. It is the first section on the home page (#moksha), where visitors can try it live.",
-  "Open source: contributor to Storybook (90k+ GitHub stars). A bug fix where Docs story blocks stayed stuck on an error after the code was fixed was merged upstream; a second pull request adds alternative component names to sidebar search, with ranking, tests and docs, and is open.",
+  "Open source: contributor to Storybook (90k+ GitHub stars). A bug fix where Docs story blocks stayed stuck on an error after the code was fixed was merged upstream, closing a bug report open since 2023; a second pull request adds alternative component names to sidebar search, with ranking, tests and docs, and is open.",
 ];
 
-// Lighthouse lab scores for the home page on desktop (production build, measured before release). Re-measure after big changes.
+// Lighthouse lab scores for the home page on desktop. Out of date (measured before the Moksha section) and not shown anywhere; re-measure before using.
 export const lighthouse = { performance: 98, accessibility: 100, bestPractices: 100, seo: 100 };
 
 export const site =
-  "This site is built with Next.js 16 (App Router, statically exported to Netlify), GSAP and Lenis for restrained motion, and a light/dark theme. Each project has its own statically generated case-study page. It has a command palette (Cmd/Ctrl+K), live demos inside the case studies, light and dark themes, and scores 98 performance and 100 accessibility, best practices and SEO in Lighthouse on desktop.";
+  "This site is built with Next.js 16 (App Router, statically exported to Netlify), with GSAP and Lenis for scroll animation. Each project has its own statically generated case-study page. It has a command palette (Cmd/Ctrl+K), live demos inside the case studies, and light and dark themes.";

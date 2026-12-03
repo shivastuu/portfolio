@@ -28,11 +28,11 @@ export default function OpenSource() {
         <i />
       </div>
       <div className="oss__head">
-        <p className="mono">[06] Open source</p>
+        <p className="mono"><span className="idx">[ 06 ]</span>Open source</p>
         <h2 className="oss__title">
-          Shipped
+          Open
           <br />
-          upstream
+          source
         </h2>
         <div className="oss__side">
           <p className="oss__stars" aria-label="Storybook has more than 90 thousand GitHub stars">

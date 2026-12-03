@@ -5,18 +5,15 @@ import Demo from "./Demo";
 
 type Step = { col: "a" | "s" | "b"; text: string; tone?: "ok" | "bad" | "wait" };
 
-// Two tabs hit an expired token at the same moment. Refresh tokens rotate and a reused one revokes the session,
-// so without coordination both tabs refresh with the same token and the user is logged out.
-// With a Web Lock, one tab refreshes and the other waits, then finds the new token and skips its own refresh.
+// Two tabs hit an expired token at the same moment. Without coordination both send a refresh with the same token
+// and the two refreshes collide. With a Web Lock, refreshes take turns: one tab refreshes and the other waits,
+// then finds the new token and skips its own refresh.
 const WITHOUT: Step[] = [
   { col: "a", text: "GET /cards → 401, token expired" },
   { col: "b", text: "GET /cards → 401, token expired" },
   { col: "a", text: "POST /refresh with R1" },
   { col: "b", text: "POST /refresh with R1" },
-  { col: "s", text: "R1 → R2, issued to tab A" },
-  { col: "s", text: "R1 used twice → session revoked", tone: "bad" },
-  { col: "a", text: "Logged out ✕", tone: "bad" },
-  { col: "b", text: "Logged out ✕", tone: "bad" },
+  { col: "s", text: "Two refreshes collide ✕", tone: "bad" },
 ];
 const WITH: Step[] = [
   { col: "a", text: "GET /cards → 401, token expired" },

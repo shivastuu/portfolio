@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP, MOTION, whenNear } from "../lib/gsap";
-import { experience, skills } from "../lib/content";
+import { experience, hero, skills } from "../lib/content";
 
 // Dark "how I got here" section: a steel metal card turns in the middle as you scroll past the steps, oldest first.
 // The card has real thickness: a few edge slabs sit between the front and back faces.
@@ -34,7 +34,7 @@ export default function Experience() {
     <section ref={root} className="exp" id="experience">
       <div className="exp__head">
         <h2 className="exp__title">How I got here</h2>
-        <span className="mono">[07]</span>
+        <span className="mono"><span className="idx">[ 07 ]</span>Experience</span>
       </div>
 
       <div className="exp__grid">
@@ -56,14 +56,14 @@ export default function Experience() {
                 <span className="chip" />
                 <div>
                   <b className="engrave">Shivastu Shrivastava</b>
-                  <span className="mono engrave idcard__sub">SDE-1 · Niyo · since 01/25</span>
+                  <span className="mono engrave idcard__sub">SDE-1 · Niyo · since 2025</span>
                 </div>
               </div>
               <div className="idcard__face idcard__back metal metal--black">
                 <i className="metal__grain" />
                 <i className="metal__light" />
                 <span className="idcard__stripe" />
-                <span className="mono engrave">React · Next.js · Flutter · React Native</span>
+                <span className="mono engrave">{hero.role}</span>
                 <b className="engrave">S/S</b>
               </div>
             </div>

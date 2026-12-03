@@ -24,6 +24,12 @@ export default function Moksha() {
   // Load the lab once the section is within half a screen AND the visitor has scrolled or touched the page. On
   // phones the section starts right under the hero, so "near" alone would pull three.js into the first load.
   useEffect(() => {
+    // Desktop first visit: the preloader covers the page and scrolling is locked, so load the lab now and let the
+    // prism build and compile behind it (Preloader.tsx waits for its canvas). Phones never get is-loading (boot.ts).
+    if (document.documentElement.classList.contains("is-loading")) {
+      setNear(true);
+      return;
+    }
     let near = false;
     let moved = scrollY > 0;
     const events = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
@@ -83,7 +89,7 @@ export default function Moksha() {
       <div className="mk__glow" aria-hidden />
       <div className="mk__head">
         <p className="mono mk__label">
-          <span>[02] Open-source design system</span>
+          <span><span className="idx">[ 02 ]</span>Open-source design system</span>
           <span>@moksha-ui/core · MIT · React + React Native</span>
         </p>
         <h2 className="mk__title">
