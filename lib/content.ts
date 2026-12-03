@@ -270,7 +270,7 @@ export const experience = [
 ];
 
 export const skills = [
-  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "HTML5", "CSS3", "Python", "Dart"] },
+  { group: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "Node.js", "HTML5", "CSS3", "Python", "Dart"] },
   { group: "Frontend & mobile", items: ["React", "Next.js", "React Native", "Flutter", "Redux", "Redux-Saga", "Zustand", "TanStack Query"] },
   { group: "Testing & tools", items: ["Jest", "Vitest", "Storybook", "Material UI", "Tailwind CSS", "Vite", "Webpack", "Git", "CI/CD", "Claude Code"] },
   { group: "Concepts", items: ["Component design", "State management", "Responsive design", "Accessibility", "Performance", "Code reviews", "Micro-frontends", "LLM agents"] },
