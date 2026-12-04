@@ -15,7 +15,7 @@ export default function Nav({ home = false }: { home?: boolean }) {
     <header className="nav">
       <A href={home ? "#top" : "/"} className="nav__logo">
         S/S<sup>®</sup>
-        <span className="sr-only">{home ? " — back to top" : " — home"}</span>
+        <span className="sr-only">{home ? ", back to top" : ", home"}</span>
       </A>
       <nav className="nav__links" aria-label="Sections">
         <A href={to("moksha")}>

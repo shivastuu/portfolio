@@ -3,7 +3,7 @@ import { projects } from "../../../lib/content";
 
 // Share card for each case study, in the project's colour. Rendered once per project at build.
 export const dynamic = "force-static";
-export const alt = "Case study — Shivastu Shrivastava";
+export const alt = "Case study by Shivastu Shrivastava";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 // Required with output: "export": without it the build refuses this dynamic image route.

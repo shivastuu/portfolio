@@ -22,9 +22,9 @@ const description =
 // The share image comes from app/opengraph-image.tsx; metadataBase makes its URL absolute.
 export const metadata: Metadata = {
   metadataBase: new URL(links.site),
-  title: "Shivastu Shrivastava — Software Engineer",
+  title: "Shivastu Shrivastava, Software Engineer",
   description,
-  openGraph: { type: "website", siteName: "Shivastu Shrivastava", title: "Shivastu Shrivastava — Software Engineer", description, url: "/" },
+  openGraph: { type: "website", siteName: "Shivastu Shrivastava", title: "Shivastu Shrivastava, Software Engineer", description, url: "/" },
   twitter: { card: "summary_large_image" },
 };
 

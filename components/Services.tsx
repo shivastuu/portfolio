@@ -1,11 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import { gsap, ScrollTrigger, useGSAP, MOTION, whenNear } from "../lib/gsap";
+import { gsap, useGSAP, MOTION, whenNear } from "../lib/gsap";
 import { services, skills } from "../lib/content";
 
 // Stepped rows that drift in from alternating sides as you scroll (by less than the page margin, so text never
-// leaves the screen; they simply rise on phones), plus a floating cloud of the toolbox.
+// leaves the screen; they simply rise on phones), plus a still cloud of the toolbox.
 const cloud = skills.flatMap((s) => s.items).slice(0, 22);
 
 export default function Services() {
@@ -22,16 +22,6 @@ export default function Services() {
               scrollTrigger: { trigger: row, start: "top bottom", end: "top 55%", scrub: true },
             }),
           );
-          // The word cloud floats only while it is on screen.
-          const floats = gsap.utils.toArray<HTMLElement>(".cloud li").map((el, i) =>
-            gsap.to(el, { y: (i % 3) * 8 - 8, x: (i % 2 ? 6 : -6), duration: 2.4 + (i % 5) * 0.4, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true }),
-          );
-          ScrollTrigger.create({
-            trigger: ".cloud",
-            start: "top bottom",
-            end: "bottom top",
-            onToggle: (s) => floats.forEach((t) => (s.isActive ? t.play() : t.pause())),
-          });
         })),
       );
     },
@@ -46,7 +36,7 @@ export default function Services() {
         <i />
       </div>
       <div className="services__head">
-        <p className="mono"><span className="idx">[ 05 ]</span>Services</p>
+        <p className="mono"><span className="idx">[ 05 ]</span><span data-cipher>Services</span></p>
         <h2 className="services__title">What I do</h2>
         <ul className="cloud" aria-label="Toolbox">
           {cloud.map((t, i) => (

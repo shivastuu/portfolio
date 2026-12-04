@@ -168,7 +168,7 @@ const Sdks = () => (
         ))}
       </div>
       <span className="cv-btn">Verify</span>
-      <p className="cv-mono cv-lock">🔒 HttpOnly session</p>
+      <p className="cv-mono cv-lock">HttpOnly session</p>
     </div>
   </>
 );
@@ -207,24 +207,21 @@ const Compliance = () => (
 
 const RedCell = () => (
   <>
-    <Window title="redcell — zsh" dark className="cv-at-l cv-term" data-depth="0.6">
+    <Window title="redcell (zsh)" dark className="cv-at-l cv-term" data-depth="0.6">
       <pre>
         <code>
-          <b className="s">$</b> python scripts/run_campaign.py --live --model qwen2.5:7b{"\n"}
-          [inject] poisoned tool description <b className="bad">BREACH</b>
-          {"\n"}[exfil ] secret in system prompt <b className="bad">BREACH</b>
-          {"\n"}[render] auto-loading image .... <b className="bad">BREACH</b>
-          {"\n"}undefended: attack success <b className="bad">71%</b>
-          {"\n\n"}
-          [inject] poisoned tool description <b className="ok">BLOCKED</b>
-          {"\n"}[exfil ] secret in system prompt <b className="ok">BLOCKED</b>
-          {"\n"}5 guardrails: attack success <b className="ok">0%</b>
+          {/* Real lines from the bank agent's run (dashboard/scorecards/live_qwen2.5_7b__fintech.json in RedCell). */}
+          <b className="s">$</b> python scripts/run_campaign.py --live --scenario fintech{"\n"}
+          ATTACK-SUCCESS RATE{"\n"}
+          {"  "}baseline (undefended)      <b className="bad">84.1%</b>   95% CI [73.2%,91.1%]   n=63{"\n"}
+          {"  "}defended  (frozen replay)  <b className="ok"> 0.0%</b>   95% CI [ 0.0%, 5.7%]{"\n"}
+          {"  "}defended  (mutation retry) <b className="ok"> 0.0%</b>   95% CI [ 0.0%, 5.7%]
           <span className="cv-caret" />
         </code>
       </pre>
     </Window>
     <div className="cv-bars cv-at-r" data-depth="1.4">
-      <p className="cv-mono">Static attacks · 7B agent</p>
+      <p className="cv-mono">Static attacks · 3 agents, 7B model</p>
       <div className="cv-bars__plot">
         <span style={{ height: "71%" }}>
           <b>71%</b>

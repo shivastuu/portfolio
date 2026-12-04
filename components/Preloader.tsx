@@ -63,7 +63,7 @@ export default function Preloader() {
         <span className="pre__name pre__name--b">Shrivastava</span>
       </div>
       <i className="pre__fold" />
-      <span className="pre__meta mono">Software engineer — portfolio</span>
+      <span className="pre__meta mono">Software engineer, portfolio</span>
       <span className="pre__count mono">000</span>
     </div>
   );

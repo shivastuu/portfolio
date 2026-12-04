@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 
 // Flowing black-and-gold silk: a small WebGL fragment shader, no libraries. It is set up only when the section comes
-// near the screen (keeps start-up fast), only draws while on screen,
-// renders at reduced resolution (it is soft anyway), and holds a single still frame under reduced motion.
+// near the screen (keeps start-up fast), flows for 5 seconds each time it comes on screen and then holds still
+// (no endless motion), renders at reduced resolution (it is soft anyway), and holds a single still frame under reduced motion.
 const FRAG = `
 precision mediump float;
 uniform vec2 r;
@@ -77,7 +77,7 @@ function start(cv: HTMLCanvasElement) {
   const uR = gl.getUniformLocation(prog, "r"), uT = gl.getUniformLocation(prog, "t");
 
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let raf = 0, visible = false;
+  let raf = 0, visible = false, until = 0;
   const t0 = performance.now();
   const size = () => {
     const s = 0.5; // half resolution
@@ -89,11 +89,12 @@ function start(cv: HTMLCanvasElement) {
     gl.uniform2f(uR, cv.width, cv.height);
     gl.uniform1f(uT, still ? 8 : (now - t0) / 1000);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    if (visible && !still) raf = requestAnimationFrame(draw);
+    if (visible && !still && now < until) raf = requestAnimationFrame(draw);
   };
   const io = new IntersectionObserver(([e]) => {
     visible = e.isIntersecting;
     cancelAnimationFrame(raf);
+    until = performance.now() + 5000;
     if (visible) raf = requestAnimationFrame(draw);
   });
   size();

@@ -2,7 +2,7 @@ import Link from "next/link";
 import Nav from "../components/Nav";
 import Contact from "../components/Contact";
 
-export const metadata = { title: "Page not found — Shivastu Shrivastava" };
+export const metadata = { title: "Page not found · Shivastu Shrivastava" };
 
 export default function NotFound() {
   return (

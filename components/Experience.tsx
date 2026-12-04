@@ -7,7 +7,7 @@ import { experience, hero, skills } from "../lib/content";
 // Dark "how I got here" section: a steel metal card turns in the middle as you scroll past the steps, oldest first.
 // The card has real thickness: a few edge slabs sit between the front and back faces.
 const steps = [...experience].reverse();
-const short = ["Engineering", "Trainee", "SDE — I"];
+const short = ["Engineering", "Trainee", "SDE I"];
 
 export default function Experience() {
   const root = useRef<HTMLElement>(null);
@@ -34,7 +34,7 @@ export default function Experience() {
     <section ref={root} className="exp" id="experience">
       <div className="exp__head">
         <h2 className="exp__title">How I got here</h2>
-        <span className="mono"><span className="idx">[ 07 ]</span>Experience</span>
+        <span className="mono"><span className="idx">[ 07 ]</span><span data-cipher>Experience</span></span>
       </div>
 
       <div className="exp__grid">

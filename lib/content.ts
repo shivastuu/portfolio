@@ -9,16 +9,16 @@ export const links = {
 };
 
 export const hero = {
-  eyebrow: "Fintech · web and mobile — Bangalore",
+  eyebrow: "Fintech · web and mobile · Bangalore",
   status: "Open to product, frontend & mobile roles",
   role: "React · Flutter · React Native",
   lede: "I build the money and identity parts of fintech apps: sign-up, ID checks, login and card screens. React on the web, Flutter and React Native on mobile.",
   // Lock-screen notifications on the hero phone. Each one is a real result from the projects below.
   notes: [
-    { app: "Moksha UI", text: "On npm: 50+ components, web and native", when: "now", icon: "mk", href: "#moksha" },
-    { app: "Credit card", text: "Co-built: web sign-up + in-app card screens", when: "1h ago", icon: "pwa", href: "/work/credit-card" },
-    { app: "RedCell", text: "5 guardrails tested over 5,900+ attack runs", when: "2h ago", icon: "rc", href: "/work/redcell" },
-    { app: "Storybook", text: "Your fix closed a bug open since 2023", when: "1d ago", icon: "sb", href: "#open-source" },
+    { app: "Moksha UI", text: "On npm: 50+ components, web and native", icon: "mk", href: "#moksha" },
+    { app: "Credit card", text: "Co-built: web sign-up + in-app card screens", icon: "pwa", href: "/work/credit-card" },
+    { app: "RedCell", text: "5 guardrails tested over 5,900+ attack runs", icon: "rc", href: "/work/redcell" },
+    { app: "Storybook", text: "Your fix closed a bug open since 2023", icon: "sb", href: "#open-source" },
   ],
 };
 
@@ -77,7 +77,7 @@ export const projects = [
   {
     slug: "credit-card",
     flow: ["Company app (Flutter)", "Card plugin + JS bridge", "React sign-up and KYC", "Card issued", "Native card screens", "Live bank APIs"], // the case study's "how it fits together" diagram
-    color: "#1f1d1a", // sapphire; panel colour on the home page and case study
+    color: "#1f1d1a", // graphite; panel colour on the home page and case study
     on: "#f3ede2", // text colour on that panel
     title: "Co-Branded Credit Card",
     kind: "Web and mobile · React, Flutter",
@@ -173,7 +173,7 @@ export const projects = [
   {
     slug: "compliance-workbench",
     flow: ["Maker edits rules", "Side-by-side diff", "Change request", "Checker approves", "New version", "Bulk re-score"],
-    color: "#7a5c3a", // emerald
+    color: "#7a5c3a", // bronze
     on: "#ffffff",
     title: "Forex Compliance Workbench",
     kind: "Web · Micro-frontends",
@@ -205,7 +205,7 @@ export const projects = [
   {
     slug: "redcell",
     flow: ["189 attacks from published research", "Real MCP servers", "3 agents under test", "5 guardrails", "5,900+ runs judged in code", "Adaptive attacker"],
-    color: "#2b2b2d", // signal red
+    color: "#2b2b2d", // charcoal
     on: "#f3ede2",
     title: "RedCell",
     kind: "Side project · AI security",
@@ -237,7 +237,7 @@ export const projects = [
 
 export const experience = [
   {
-    when: "Aug 2025 — Now",
+    when: "Aug 2025 to now",
     role: "Software Development Engineer I",
     org: "Niyo",
     note: "Co-built the shared design system and became its main maintainer; built the login, PAN and telemetry SDKs; co-built the co-branded credit card (React onboarding PWA plus Flutter card module) with one teammate; built the risk-scoring, PEP and KYC review modules of the forex compliance console.",
@@ -249,7 +249,7 @@ export const experience = [
     ],
   },
   {
-    when: "Jan — Jul 2025",
+    when: "Jan to Jul 2025",
     role: "Project Trainee",
     org: "Niyo",
     note: "Contributed to the design system, built the PAN verification SDK and the add/edit-lead flows of a forex partner portal; converted to full-time.",
@@ -261,7 +261,7 @@ export const experience = [
     ],
   },
   {
-    when: "Oct 2021 — Oct 2025",
+    when: "Oct 2021 to Oct 2025",
     role: "B.E., Electronics & Communication",
     org: "Thapar Institute of Engineering & Technology",
     note: "Patiala, Punjab.",

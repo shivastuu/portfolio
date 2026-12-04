@@ -40,7 +40,7 @@ export default function About() {
   return (
     <section ref={root} className="about" id="about">
       <div className="about__top mono">
-        <span><span className="idx">[ 04 ]</span>About</span>
+        <span><span className="idx">[ 04 ]</span><span data-cipher>About</span></span>
         <span>Niyo · since 2025</span>
         <span>Bangalore, IN</span>
       </div>

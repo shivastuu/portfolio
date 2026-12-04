@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = projects.find((x) => x.slug === slug);
   if (!p) return {};
-  const title = `${p.title} — Case study · Shivastu Shrivastava`;
+  const title = `${p.title}: case study · Shivastu Shrivastava`;
   // The share image is the project's own card (opengraph-image.tsx in this folder).
   return { title, description: p.problem, openGraph: { title, description: p.problem, url: `/work/${p.slug}` } };
 }
@@ -37,7 +37,7 @@ function Block({ n, title, children }: { n: number; title: string; children: Rea
   return (
     <div className="case__block" data-reveal="fade">
       <h2 className="case__label mono">
-        [{pad(n)}] {title}
+        [{pad(n)}] <span data-cipher>{title}</span>
       </h2>
       <div className="case__text">{children}</div>
     </div>
