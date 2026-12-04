@@ -237,7 +237,7 @@ export default function Hero() {
         <h1 className="sr-only">Shivastu Shrivastava, software engineer</h1>
         <div className="hero__stage">
           <p className="hero__label mono" data-scramble>
-            [ Software engineer ] Niyo — Bangalore
+            [ Software engineer ] Niyo, Bangalore
           </p>
           <p className="hero__label hero__label--r mono" data-in>
             Scroll to unfold ↓
@@ -290,7 +290,6 @@ export default function Hero() {
                         </i>
                         <span>
                           <b>{n.app}</b>
-                          <small className="mono">{n.when}</small>
                           <span>{n.text}</span>
                         </span>
                       </>

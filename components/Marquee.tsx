@@ -5,7 +5,7 @@ import { gsap, ScrollTrigger, useGSAP, MOTION, whenNear } from "../lib/gsap";
 import { highlights, marquee, projects } from "../lib/content";
 
 // Two running lines: achievements (big, with colour tiles) and the stack (smaller, the other way).
-// They drift on their own, follow the scroll direction and speed up with scroll velocity.
+// They move only while you scroll, in the scroll direction, and glide to a stop (nothing moves on its own).
 export default function Marquee() {
   const root = useRef<HTMLDivElement>(null);
 
@@ -20,7 +20,7 @@ export default function Marquee() {
         const wrap = gsap.utils.wrap(-50, 0);
         let x = 0, dir = -1, boost = 0;
         const tick = (_: number, dt: number) => {
-          x = wrap(x + dir * (1 + boost) * dt * 0.0022);
+          x = wrap(x + dir * boost * dt * 0.0022);
           boost *= 0.93;
           setA(x);
           setB(-50 - x);

@@ -4,7 +4,7 @@ import { hero } from "../lib/content";
 // Preview card shown when the site link is shared (LinkedIn, WhatsApp, Slack). Rendered once at build.
 // Mirrors the site: paper background, mono meta row, a big name, one black index block.
 export const dynamic = "force-static";
-export const alt = "Shivastu Shrivastava — Software Engineer";
+export const alt = "Shivastu Shrivastava, Software Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default function OpengraphImage() {
       >
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 1, borderBottom: "2px solid #0e0e0e", paddingBottom: 16 }}>
           <span>[ SOFTWARE ENGINEER ]</span>
-          <span>NIYO — BANGALORE</span>
+          <span>NIYO, BANGALORE</span>
           <span>SHIVASTUU.NETLIFY.APP</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", gap: 40 }}>
