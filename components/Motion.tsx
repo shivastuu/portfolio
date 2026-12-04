@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap, ScrollTrigger, useGSAP, MOTION } from "../lib/gsap";
+import { scramble } from "../lib/scramble";
 
 // Masked line reveal: pair with data-reveal="line" on the parent.
 export function Lines({ lines }: { lines: ReactNode[] }) {
@@ -69,6 +70,13 @@ export default function Motion({ children }: { children: ReactNode }) {
           onEnter: (els) => gsap.to(els, { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", stagger: 0.06 }),
         });
       }
+      // Section labels decrypt from hex once, as they come into view (lib/scramble.ts).
+      if (document.querySelector("[data-cipher]"))
+        ScrollTrigger.batch("[data-cipher]", {
+          start: "top 90%",
+          once: true,
+          onEnter: (els) => els.forEach((el) => scramble(el as HTMLElement, 800)),
+        });
       // Touch screens have no cursor to move the light on metal cards (see Cursor.tsx), so scrolling moves it.
       if (matchMedia("(hover: none)").matches)
         gsap.utils.toArray<HTMLElement>("[data-metal]").forEach((el) =>

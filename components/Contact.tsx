@@ -47,7 +47,7 @@ export default function Contact() {
     <section ref={root} className="contact" id="contact">
       <Shader className="contact__gl" />
       <div className="contact__top mono">
-        <span><span className="idx">[ 08 ]</span>Contact</span>
+        <span><span className="idx">[ 08 ]</span><span data-cipher>Contact</span></span>
         <span>
           <span className="dot" aria-hidden /> {hero.status}
         </span>

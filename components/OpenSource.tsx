@@ -28,7 +28,7 @@ export default function OpenSource() {
         <i />
       </div>
       <div className="oss__head">
-        <p className="mono"><span className="idx">[ 06 ]</span>Open source</p>
+        <p className="mono"><span className="idx">[ 06 ]</span><span data-cipher>Open source</span></p>
         <h2 className="oss__title">
           Open
           <br />

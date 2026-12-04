@@ -36,7 +36,7 @@ export default function Services() {
         <i />
       </div>
       <div className="services__head">
-        <p className="mono"><span className="idx">[ 05 ]</span>Services</p>
+        <p className="mono"><span className="idx">[ 05 ]</span><span data-cipher>Services</span></p>
         <h2 className="services__title">What I do</h2>
         <ul className="cloud" aria-label="Toolbox">
           {cloud.map((t, i) => (

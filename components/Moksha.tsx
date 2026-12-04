@@ -89,7 +89,7 @@ export default function Moksha() {
       <div className="mk__glow" aria-hidden />
       <div className="mk__head">
         <p className="mono mk__label">
-          <span><span className="idx">[ 02 ]</span>Open-source design system</span>
+          <span><span className="idx">[ 02 ]</span><span data-cipher>Open-source design system</span></span>
           <span>@moksha-ui/core · MIT · React + React Native</span>
         </p>
         <h2 className="mk__title">

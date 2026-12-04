@@ -55,7 +55,7 @@ export default function Work() {
   return (
     <section ref={root} className="work" id="work">
       <div className="work__head">
-        <p className="mono"><span className="idx">[ 03 ]</span>Selected work</p>
+        <p className="mono"><span className="idx">[ 03 ]</span><span data-cipher>Selected work</span></p>
         <h2 className="work__title">
           <span className="line">
             <span>Selected</span>

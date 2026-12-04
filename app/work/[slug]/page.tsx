@@ -37,7 +37,7 @@ function Block({ n, title, children }: { n: number; title: string; children: Rea
   return (
     <div className="case__block" data-reveal="fade">
       <h2 className="case__label mono">
-        [{pad(n)}] {title}
+        [{pad(n)}] <span data-cipher>{title}</span>
       </h2>
       <div className="case__text">{children}</div>
     </div>
