@@ -49,7 +49,7 @@ export default function Services() {
           <li key={s.title} className="svc">
             <span className="svc__no mono">[ 0{i + 1} ]</span>
             <h3 className="svc__title">{s.title}</h3>
-            <p className="svc__note mono">{s.note}</p>
+            <p className="svc__note">{s.note}</p>
           </li>
         ))}
       </ol>

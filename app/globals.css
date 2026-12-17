@@ -529,7 +529,7 @@ html.is-loading .pre { display: block; }
 .svc:nth-child(4) { margin-left: 12%; }
 .svc__no { color: var(--muted); }
 .svc__title { font: 900 clamp(40px, 6.6vw, 120px)/0.88 var(--font-display), sans-serif; text-transform: uppercase; letter-spacing: -0.01em; white-space: nowrap; }
-.svc__note { max-width: 24ch; color: var(--muted); }
+.svc__note { max-width: 28ch; color: var(--muted); font-size: 15px; line-height: 1.45; }
 
 /* ---------- Open source: pull-request cards on graphite ---------- */
 .oss { position: relative; isolation: isolate; overflow: hidden; padding: clamp(96px, 12vw, 180px) var(--pad); background: #1e1c19; color: #fff; }
@@ -562,7 +562,7 @@ html.is-loading .pre { display: block; }
 /* ---------- Experience: dark, 3D card ---------- */
 .exp { padding: clamp(96px, 12vw, 180px) var(--pad); background: #0b0b0b; color: var(--paper); }
 .exp__head { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid rgb(255 255 255 / 0.3); }
-.exp__title { font: 400 clamp(28px, 3vw, 48px) var(--font-mono), monospace; text-transform: uppercase; letter-spacing: -0.04em; }
+.exp__title { font: 900 clamp(40px, 4vw, 72px)/0.9 var(--font-display), sans-serif; text-transform: uppercase; }
 .exp__grid { display: grid; grid-template-columns: 1fr minmax(280px, 30vw) 1fr; grid-auto-rows: minmax(70vh, auto); margin-top: 40px; }
 .exp__card { grid-column: 2; grid-row: 1 / span 3; }
 .idcard { position: sticky; top: calc(50vh - 11vw); perspective: 1400px; }
@@ -810,53 +810,12 @@ html.motion .ai-btn:hover::before { animation: spin 4s linear infinite; }
   .badge { padding: 7px 10px; font-size: 12px; }
   .toggle { width: 34px; height: 34px; }
 
-  .hero__stage { height: auto; min-height: 0; padding: 120px var(--pad) 48px; overflow: visible; overflow-x: clip; }
-  .hero__stage::before, .hero__label--r { display: none; }
-  .hero__label { top: 76px; }
-  .hero__name { position: static; padding: 0; }
-  .hero__glow { inset: 40% 0 0; width: 90vw; height: 90vw; }
-  .device { position: relative; inset: auto; width: min(360px, 100%); height: 680px; margin: 28px auto 0; border-radius: 46px; }
-  .device__screen { border-radius: 36px; }
-  .lock { visibility: visible; opacity: 1; width: 100%; }
-  .open, .device__crease { display: none; }
-  .hero__m { display: grid; gap: 18px; padding: 8px var(--pad) 56px; }
+  /* Phones lead with the intro itself. The phone mock-up and its unfold are the desktop's signature move: drawn
+     inside a real phone, it hid the intro behind a scroll and repeated the name. */
+  .hero__stage { display: none; }
+  .hero__m { display: grid; gap: 18px; padding: 104px var(--pad) 56px; }
   .hero__m .band { margin: 24px calc(-1 * var(--pad)) -56px; grid-template-columns: 1fr; gap: 16px; padding: 28px var(--pad); }
   .hero__m .band__list { grid-template-columns: 1fr 1fr; row-gap: 24px; }
-
-  /* With motion: a one-screen hero that unfolds on scroll (Hero.tsx keeps the same numbers). */
-  html.motion .hero__stage { height: 100vh; height: 100svh; min-height: 600px; padding: 0; overflow: hidden; perspective: 1400px; }
-  html.motion .hero__label { top: 74px; }
-  html.motion .hero__name { position: absolute; inset: 104px 0 auto; justify-content: flex-start; padding: 0 var(--pad); }
-  html.motion .device { position: absolute; inset: calc(118px + 34vw) 0 auto; top: calc(118px + 34vw); width: min(300px, 76vw); height: calc(100svh - 132px - 34vw); margin: 0 auto; border-radius: 40px; animation: lift 1.2s var(--ease) both 0.1s; }
-  html.motion .lock { padding: 10px 12px 22px; }
-  html.motion .lock__date { margin-top: 14px; font-size: 13px; }
-  html.motion .lock__time { font-size: 64px; }
-  html.motion .lock__role { font-size: 13px; }
-  html.motion .lock__notes { gap: 5px; }
-  html.motion .lock__note a { padding: 8px 10px; border-radius: 14px; }
-  html.motion .lock__note a > span { font-size: 12px; }
-  html.motion .lock__icon { width: 30px; height: 30px; border-radius: 8px; }
-  html.motion .lock__note:nth-child(4) { display: none; }
-  html.motion .lock__dock { margin-top: 10px; }
-  html.motion .lock__dock a { width: 38px; height: 38px; }
-  html.motion .lock__note { animation: note 0.8s var(--ease) both; }
-  html.motion .lock__note:nth-child(1) { animation-delay: 0.7s; }
-  html.motion .lock__note:nth-child(2) { animation-delay: 0.8s; }
-  html.motion .lock__note:nth-child(3) { animation-delay: 0.9s; }
-  html.motion .lock__note:nth-child(4) { animation-delay: 1s; }
-  html.motion .hero__glow { inset: 46% 0 0; }
-  html.motion .hero__m { display: none; }
-  html.motion .open { display: grid; top: 0; width: calc(100% - 36px); height: calc(100svh - 98px); grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr) auto; visibility: hidden; opacity: 0; }
-  html.motion .open__copy { justify-content: flex-start; gap: 10px; padding: 20px 18px 14px; }
-  html.motion .open__copy .intro__role { margin-bottom: 0; font-size: 11px; }
-  html.motion .open .intro__name { font-size: 14vw; }
-  html.motion .open .intro__lede { font-size: 15px; }
-  html.motion .open__art { min-height: 120px; }
-  html.motion .open__card { font-size: min(10px, 2.6vw); }
-  html.motion .device .band { grid-template-columns: 1fr; gap: 10px; padding: 16px 20px 18px; }
-  html.motion .device .band__list { grid-template-columns: 1fr 1fr; gap: 12px 16px; }
-  html.motion .device .band__list b { font-size: 40px; }
-  html.motion .device .band__list li > span { font-size: 12px; }
 
   .work__head { grid-template-columns: 1fr; }
   .work__intro { justify-self: start; }
@@ -872,7 +831,7 @@ html.motion .ai-btn:hover::before { animation: spin 4s linear infinite; }
   .panel__cap { font-size: 15px; }
   .panel__points { font-size: 13.5px; gap: 4px; }
   .panel__points li:nth-child(3) { display: none; }
-  .tags li { font-size: 10px; padding: 3px 7px; }
+  .tags li { font-size: 11px; padding: 3px 8px; }
 
   .about__top { grid-template-columns: 1fr 1fr; }
   .about__top span:nth-child(3) { display: none; }
@@ -911,16 +870,16 @@ html.motion .ai-btn:hover::before { animation: spin 4s linear infinite; }
   .otp__boxes { gap: 6px; }
   .otp__boxes span { width: 42px; height: 54px; font-size: 22px; }
 }
+/* Phone type scale: the name is the largest thing on the page and every section title shares one size below it,
+   so sections stop competing with each other. */
+@media (max-width: 899px) {
+  .hero__m .intro__name { font-size: min(16.5vw, 88px); }
+  .mk__title, .work__title, .oss__title, .services__title, .exp__title, .contact__name { font-size: 52px; }
+  .oss__stars { font-size: 56px; }
+  .step__title { font-size: 40px; }
+}
 @media (max-width: 899px) and (max-height: 740px) {
   .panel__points { display: none; }
-  /* No room for the card picture in the unfolded screen: the numbers panel covered it and its caption. */
-  html.motion .open__art { display: none; }
-  html.motion .device .band { grid-row: 3; }
-}
-@media (max-width: 899px) and (max-height: 760px) {
-  html.motion .lock__note:nth-child(3) { display: none; }
-  html.motion .device .band__head { display: none; }
-  html.motion .device .band__list li > span { font-size: 11px; }
 }
 @keyframes lift { from { opacity: 0; translate: 0 30vh; rotate: x 28deg; } }
 @keyframes note { from { opacity: 0; translate: 0 24px; } }
