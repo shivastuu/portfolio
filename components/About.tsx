@@ -69,14 +69,14 @@ export default function About() {
         <div className="about__card">
           <p className="mono about__card-head">
             <span>Disciplines</span>
-            <span>[{String(projects.length).padStart(2, "0")}]</span>
+            <span>[ {String(projects.length).padStart(2, "0")} ]</span>
           </p>
           <ul className="about__disc">
             {disciplines.map(([k, n]) => (
               <li key={k}>
                 <a href="#work">
                   <span>{k}</span>
-                  <span className="mono">[{String(n).padStart(2, "0")}]</span>
+                  <span className="mono">[ {String(n).padStart(2, "0")} ]</span>
                 </a>
               </li>
             ))}

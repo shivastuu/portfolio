@@ -72,7 +72,7 @@ export default function Experience() {
         </div>
         {steps.map((e, i) => (
           <article key={e.role} className={`step step--${i % 2 ? "r" : "l"}`}>
-            <p className="mono">[00{i + 1}]</p>
+            <p className="mono">[ 0{i + 1} ]</p>
             <h3 className="step__title">{short[i] ?? e.role}</h3>
             <p className="step__role">
               {e.role} · {e.org}

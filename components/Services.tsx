@@ -39,17 +39,15 @@ export default function Services() {
         <p className="mono"><span className="idx">[ 05 ]</span><span data-cipher>Services</span></p>
         <h2 className="services__title">What I do</h2>
         <ul className="cloud" aria-label="Toolbox">
-          {cloud.map((t, i) => (
-            <li key={t} style={{ fontSize: `${[13, 22, 15, 28, 12, 18][i % 6]}px`, opacity: [0.75, 1, 0.8, 1, 0.72, 0.9][i % 6] }}>
-              {t}
-            </li>
+          {cloud.map((t) => (
+            <li key={t}>{t}</li>
           ))}
         </ul>
       </div>
       <ol className="svcs">
         {services.map((s, i) => (
           <li key={s.title} className="svc">
-            <span className="svc__no mono">0{i + 1}</span>
+            <span className="svc__no mono">[ 0{i + 1} ]</span>
             <h3 className="svc__title">{s.title}</h3>
             <p className="svc__note mono">{s.note}</p>
           </li>
