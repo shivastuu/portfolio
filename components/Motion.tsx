@@ -20,7 +20,9 @@ export default function Motion({ children }: { children: ReactNode }) {
   const path = usePathname();
   useEffect(() => {
     // Smooth scrolling for mouse and trackpad only: phones scroll natively, and Lenis would keep a loop running.
-    if (!matchMedia(MOTION).matches || !matchMedia("(pointer: fine)").matches) return;
+    // Windows scrolls natively too: Lenis made each wheel notch trail and stall there (see "win" in lib/boot.ts).
+    const win = document.documentElement.classList.contains("win");
+    if (win || !matchMedia(MOTION).matches || !matchMedia("(pointer: fine)").matches) return;
     let lenis: Lenis | undefined;
     const raf = (t: number) => lenis?.raf(t * 1000);
     const start = () => {

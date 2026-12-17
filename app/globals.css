@@ -935,3 +935,7 @@ html.motion .ai-btn:hover::before { animation: spin 4s linear infinite; }
 .case__big { color: color-mix(in srgb, var(--accent) 60%, currentColor); } /* 60% keeps 3:1 on the light panels */
 /* Sections out of view pause their CSS loops (Motion.tsx sets data-off). */
 [data-off] *, [data-off] *::before, [data-off] *::after { animation-play-state: paused !important; }
+/* Windows (html.win, lib/boot.ts): no backdrop blur. Re-blurring every glass layer on each scrolled frame made scrolling
+   stutter there; the fixed bars turn solid instead, so the page behind them doesn't show through. */
+html.win * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+html.win .nav, html.win .ask, html.win .cmd__box { --glass: var(--bg); }
