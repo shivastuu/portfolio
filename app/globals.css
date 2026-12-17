@@ -506,10 +506,10 @@ html.is-loading .pre { display: block; }
   .mk__screen--dark { margin-top: 0; }
   .mk__facts { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
-/* Touch: a swipe over the prism still scrolls the page; a tap picks the colour under the finger. */
-@media (pointer: coarse) {
-  .mk__stage canvas { touch-action: pan-y !important; }
-}
+/* Touch: a swipe over the prism still scrolls the page; a tap picks the colour under the finger. Not behind
+   (pointer: coarse): browsers that report a fine pointer on a touch screen left the page stuck on the prism, and
+   touch-action has no effect on a mouse or trackpad. */
+.mk__stage canvas { touch-action: pan-y !important; }
 
 .services { position: relative; isolation: isolate; padding: clamp(96px, 12vw, 180px) var(--pad); overflow: hidden; }
 .blobs { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
