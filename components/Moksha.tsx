@@ -32,15 +32,35 @@ export default function Moksha() {
     }
     let near = false;
     let moved = scrollY > 0;
+    let fetching = false;
+    let loaded = false;
+    let pause: ReturnType<typeof setTimeout> | undefined;
     const events = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"] as const;
     const stop = () => {
+      clearTimeout(pause);
       io.disconnect();
       events.forEach((e) => removeEventListener(e, onMove));
     };
+    // Download the lab and the prism as soon as the section is close, but put them on screen only in a pause in
+    // scrolling: their first render blocks the main thread for a few hundred ms, which showed as a hitch mid-swipe
+    // on phones. Every scroll or touch restarts the wait. A failed download still mounts, so dynamic() can retry.
     const go = () => {
       if (!near || !moved) return;
-      stop();
-      setNear(true);
+      if (!fetching) {
+        fetching = true;
+        Promise.all([import("./MokshaLab"), import("@moksha-ui/core/prism")])
+          .catch(() => {})
+          .then(() => {
+            loaded = true;
+            go();
+          });
+      }
+      clearTimeout(pause);
+      pause = setTimeout(() => {
+        if (!loaded) return;
+        stop();
+        setNear(true);
+      }, 250);
     };
     const onMove = () => {
       moved = true;
